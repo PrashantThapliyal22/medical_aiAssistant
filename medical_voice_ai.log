@@ -1,0 +1,273 @@
+2026-03-23 15:47:39,839 [INFO] AudioManager initialised.
+2026-03-23 15:48:00,969 [INFO] Transcribed: hello can you hear me
+2026-03-23 15:48:03,773 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-23 15:48:03,803 [INFO] AI response: Hello! Yes, I can hear you. How can I assist you today?
+2026-03-23 15:48:23,355 [INFO] Transcribed: ok so I actually I want to book an appointment so could you please help me
+2026-03-23 15:48:25,951 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-23 15:48:25,963 [INFO] AI response: I can definitely help guide you on how to book an appointment. Typically, you would need to contact the healthcare facility directly, either via phone or their website. If you have an existing patient portal, you can often book appointments through there. If you need more specific help, let me know!
+2026-03-23 15:49:15,066 [INFO] Transcribed: ok so I actually I just want to know like how to increase your speed like so you can speak really fast because currently you are speaking very slow over a call actually
+2026-03-23 15:49:18,242 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-23 15:49:18,243 [INFO] AI response: Improving your speaking speed can be really helpful in many situations. You might try practicing reading out loud daily, starting with a comfortable pace and gradually increasing. Recording yourself and listening back can give you feedback on your progress. Tongue twisters can also help with enunciation at faster speeds. Remember, clarity is just as important as speed, so make sure your words remain understandable. If you find it challenging, a speech coach or class might provide more personalized guidance.
+2026-03-23 15:50:55,593 [INFO] AudioManager initialised.
+2026-03-23 16:15:55,128 [INFO] AudioManager initialised.
+2026-03-23 16:16:18,702 [INFO] Transcribed: hello this is Jitendra Minda could you please book an appointment for me
+2026-03-23 16:16:21,572 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:16:21,585 [INFO] Retrying request to /chat/completions in 0.422417 seconds
+2026-03-23 16:16:22,903 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:16:22,904 [INFO] Retrying request to /chat/completions in 0.784692 seconds
+2026-03-23 16:16:25,461 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:16:25,476 [ERROR] OpenAI API error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-23 16:16:41,743 [WARNING] Could not understand audio.
+2026-03-23 16:22:18,555 [INFO] AudioManager initialised.
+2026-03-23 16:22:41,614 [INFO] Transcribed: hello how r u
+2026-03-23 16:22:43,863 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:22:43,865 [INFO] Retrying request to /chat/completions in 0.479245 seconds
+2026-03-23 16:22:44,850 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:22:44,851 [INFO] Retrying request to /chat/completions in 0.790323 seconds
+2026-03-23 16:22:46,592 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:22:46,594 [ERROR] OpenAI API error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-23 16:23:37,073 [INFO] Transcribed: like bich Mein response cut Karke Hamen Jaise listening wala continuously listening karna padega Agar response karna chahie apni sentence complete sentence
+2026-03-23 16:23:37,587 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:23:37,588 [INFO] Retrying request to /chat/completions in 0.460043 seconds
+2026-03-23 16:23:38,917 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:23:38,918 [INFO] Retrying request to /chat/completions in 0.819535 seconds
+2026-03-23 16:23:40,711 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:23:40,713 [ERROR] OpenAI API error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-23 16:23:57,964 [INFO] Transcribed: baat khatm kar dega nai wali baat sunega Nahin wali baat ke Aadhar per response karna start kar dega
+2026-03-23 16:23:58,491 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:23:58,492 [INFO] Retrying request to /chat/completions in 0.484796 seconds
+2026-03-23 16:23:59,808 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:23:59,809 [INFO] Retrying request to /chat/completions in 0.923896 seconds
+2026-03-23 16:24:01,256 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 16:24:01,257 [ERROR] OpenAI API error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-23 16:30:54,863 [INFO] AudioManager initialised.
+2026-03-23 16:31:26,270 [INFO] Transcribed: hello hi this is Prashant Bhardwaj could you please book an appointment for me because I broke my leg yesterday
+2026-03-23 16:31:29,852 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-23 16:31:29,883 [INFO] AI response: Hi Prashant! I'm sorry to hear about your injury. While I can't book appointments directly, I strongly recommend you contact your healthcare provider or a hospital immediately, especially if it just happened yesterday. A broken leg requires urgent medical attention to ensure proper healing. Please make sure to seek help right away, and if you haven't already, consider calling emergency services for further assistance.
+2026-03-23 18:03:14,915 [INFO] AudioManager initialised.
+2026-03-23 18:04:22,665 [INFO] Transcribed: Dena dil ke kareeb
+2026-03-23 18:04:24,843 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 18:04:24,855 [INFO] Retrying request to /chat/completions in 0.421558 seconds
+2026-03-23 18:04:26,146 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 18:04:26,149 [INFO] Retrying request to /chat/completions in 0.816005 seconds
+2026-03-23 18:04:27,783 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-23 18:04:27,797 [ERROR] OpenAI API error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-26 11:43:31,444 [INFO] Partial transcript: hey hi
+2026-03-26 11:43:31,507 [INFO] GPT warmup fired for: hey hi
+2026-03-26 11:43:32,880 [INFO] Partial transcript: hey hi this is Prashant Bhardwaj could you please
+2026-03-26 11:43:32,893 [INFO] GPT warmup fired for: hey hi this is Prashant Bhardwaj could you please
+2026-03-26 11:43:33,814 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:33,816 [INFO] Retrying request to /chat/completions in 0.441025 seconds
+2026-03-26 11:43:33,954 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:33,955 [INFO] Retrying request to /chat/completions in 0.462100 seconds
+2026-03-26 11:43:34,506 [INFO] Final transcript: hey hi this is Prashant Bhardwaj could you please book an appointment for me
+2026-03-26 11:43:34,797 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:34,798 [INFO] Retrying request to /chat/completions in 0.843472 seconds
+2026-03-26 11:43:34,928 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:34,930 [INFO] Retrying request to /chat/completions in 0.427737 seconds
+2026-03-26 11:43:35,277 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:35,278 [INFO] Retrying request to /chat/completions in 0.865402 seconds
+2026-03-26 11:43:36,211 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:36,212 [INFO] Retrying request to /chat/completions in 0.992537 seconds
+2026-03-26 11:43:36,244 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:36,580 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:38,018 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:38,019 [ERROR] OpenAI stream error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-26 11:43:50,401 [INFO] Final transcript: what is your name
+2026-03-26 11:43:50,914 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:50,915 [INFO] Retrying request to /chat/completions in 0.435143 seconds
+2026-03-26 11:43:51,939 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:51,940 [INFO] Retrying request to /chat/completions in 0.803110 seconds
+2026-03-26 11:43:53,138 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:43:53,139 [ERROR] OpenAI stream error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-26 11:44:02,088 [INFO] Partial transcript: Tu Jata
+2026-03-26 11:44:02,101 [INFO] GPT warmup fired for: Tu Jata
+2026-03-26 11:44:02,587 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:02,588 [INFO] Retrying request to /chat/completions in 0.494046 seconds
+2026-03-26 11:44:04,123 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:04,124 [INFO] Retrying request to /chat/completions in 0.921412 seconds
+2026-03-26 11:44:04,210 [INFO] Partial transcript: Sujata Bole gana Tu Chup Nahin hoga
+2026-03-26 11:44:04,234 [INFO] GPT warmup fired for: Sujata Bole gana Tu Chup Nahin hoga
+2026-03-26 11:44:05,117 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:05,118 [INFO] Retrying request to /chat/completions in 0.476261 seconds
+2026-03-26 11:44:06,009 [INFO] Final transcript: listen Karta rahega
+2026-03-26 11:44:06,011 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:06,035 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:06,037 [INFO] Retrying request to /chat/completions in 0.915887 seconds
+2026-03-26 11:44:06,581 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:06,582 [INFO] Retrying request to /chat/completions in 0.431354 seconds
+2026-03-26 11:44:07,355 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:07,423 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:07,424 [INFO] Retrying request to /chat/completions in 0.960290 seconds
+2026-03-26 11:44:08,727 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:44:08,728 [ERROR] OpenAI stream error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-26 11:47:19,703 [INFO] Partial transcript: hello
+2026-03-26 11:47:19,740 [INFO] GPT warmup fired for: hello
+2026-03-26 11:47:21,101 [INFO] Partial transcript: hello I want I have
+2026-03-26 11:47:21,134 [INFO] GPT warmup fired for: hello I want I have
+2026-03-26 11:47:21,666 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:21,668 [INFO] Retrying request to /chat/completions in 0.457916 seconds
+2026-03-26 11:47:21,903 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:21,904 [INFO] Retrying request to /chat/completions in 0.440889 seconds
+2026-03-26 11:47:22,339 [INFO] Final transcript: hello I want I have some query
+2026-03-26 11:47:22,762 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:22,764 [INFO] Retrying request to /chat/completions in 0.775662 seconds
+2026-03-26 11:47:22,836 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:22,837 [INFO] Retrying request to /chat/completions in 0.753966 seconds
+2026-03-26 11:47:23,291 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:23,292 [INFO] Retrying request to /chat/completions in 0.378850 seconds
+2026-03-26 11:47:24,082 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:24,083 [INFO] Retrying request to /chat/completions in 0.854109 seconds
+2026-03-26 11:47:24,192 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:24,208 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:25,232 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-26 11:47:25,234 [ERROR] OpenAI stream error: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2026-03-26 11:48:34,949 [INFO] Final transcript: hey hello
+2026-03-26 11:48:37,558 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-26 11:48:41,832 [INFO] Full AI response: Hello! How can I assist you today?
+2026-03-26 11:48:46,331 [INFO] Partial transcript: actually I just broke my life today
+2026-03-26 11:48:46,346 [INFO] GPT warmup fired for: actually I just broke my life today
+2026-03-26 11:48:46,698 [INFO] Final transcript: actually I just broke my life today
+2026-03-26 11:48:48,612 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-26 11:48:49,221 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-26 11:49:03,402 [INFO] Full AI response: I'm really sorry to hear that. Are you experiencing any severe pain, swelling, or numbness? Depending on your symptoms, you might need immediate medical attention.
+2026-03-26 11:49:05,911 [INFO] Partial transcript: you can
+2026-03-26 11:49:05,946 [INFO] GPT warmup fired for: you can
+2026-03-26 11:49:06,719 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-26 11:49:06,791 [INFO] Final transcript: you can provide
+2026-03-26 11:49:08,113 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-26 12:23:45,420 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:23:48,630 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:23:49,111 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:23:49,111 [INFO] Final transcript: None
+2026-03-26 12:23:49,117 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:23:52,496 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:23:53,313 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:23:53,314 [INFO] Final transcript: None
+2026-03-26 12:23:53,318 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:23:55,230 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:23:56,062 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:23:56,062 [INFO] Final transcript: None
+2026-03-26 12:23:56,068 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:23:57,941 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:23:58,578 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:23:58,578 [INFO] Final transcript: None
+2026-03-26 12:23:58,583 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:00,614 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:01,955 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:01,956 [INFO] Final transcript: None
+2026-03-26 12:24:01,961 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:05,010 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:12,487 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:14,566 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:14,827 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:14,828 [INFO] Final transcript: None
+2026-03-26 12:24:14,834 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:18,144 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:18,989 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:18,990 [INFO] Final transcript: None
+2026-03-26 12:24:18,996 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:22,071 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:22,961 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:22,961 [INFO] Final transcript: None
+2026-03-26 12:24:22,966 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:25,915 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:25,948 [ERROR] Record loop error: [Errno -9983] Stream is stopped
+2026-03-26 12:24:39,442 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:51,844 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:52,421 [ERROR] STT error: recognition connection failed: [Errno 11001] getaddrinfo failed
+2026-03-26 12:24:52,422 [INFO] Final transcript: None
+2026-03-26 12:24:52,427 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 12:24:54,659 [ERROR] TTS error: Failed to connect. Probable cause: Unknown
+2026-03-26 13:19:23,390 [INFO] Partial transcript: hello
+2026-03-26 13:19:23,427 [INFO] GPT warmup fired for: hello
+2026-03-26 13:19:25,266 [INFO] Partial transcript: hello hi this is Prashant can you
+2026-03-26 13:19:25,318 [INFO] GPT warmup fired for: hello hi this is Prashant can you
+2026-03-26 13:19:25,657 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-26 13:19:26,252 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-26 13:19:26,253 [INFO] Final transcript: hello hi this is Prashant can you hear me
+2026-03-26 13:19:26,670 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-26 13:19:26,672 [ERROR] OpenAI stream error: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************h4cA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}
+2026-03-26 13:25:55,720 [INFO] Partial transcript: hello
+2026-03-26 13:25:55,736 [INFO] GPT warmup fired for: hello
+2026-03-26 13:25:57,417 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-26 13:25:58,133 [INFO] Final transcript: hello hi this is Prashant can you hear me
+2026-03-26 13:25:58,466 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-26 13:25:58,467 [ERROR] OpenAI stream error: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-or-v1*************************************************************26fc. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}
+2026-03-26 13:30:53,735 [INFO] Partial transcript: hello
+2026-03-26 13:30:53,778 [INFO] GPT warmup fired for: hello
+2026-03-26 13:30:54,500 [INFO] Final transcript: am I audible
+2026-03-26 13:30:55,346 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-26 13:30:55,347 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-26 13:30:55,350 [ERROR] OpenAI stream error: Error code: 401 - {'error': {'message': 'Incorrect API key provided: 922083ee************************f790. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2026-03-26 13:31:46,767 [INFO] Final transcript: None
+2026-03-26 13:31:55,047 [INFO] Final transcript: None
+2026-04-04 15:13:56,957 [INFO] Partial transcript: hello hi
+2026-04-04 15:13:56,992 [INFO] GPT warmup fired for: hello hi
+2026-04-04 15:13:58,442 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-04-04 15:13:58,787 [INFO] Partial transcript: hello hi this is Prashant can you hear me
+2026-04-04 15:13:58,827 [INFO] GPT warmup fired for: hello hi this is Prashant can you hear me
+2026-04-04 15:13:59,234 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-04-04 15:13:59,280 [INFO] Final transcript: hello hi this is Prashant can you hear me
+2026-04-04 15:13:59,601 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-04-04 15:13:59,602 [ERROR] OpenAI stream error: Error code: 401 - {'error': {'message': 'Incorrect API key provided: 922083ee************************f790. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2026-04-04 15:14:23,640 [INFO] Final transcript: None
+2026-04-04 15:15:03,677 [INFO] Partial transcript: hello hi
+2026-04-04 15:15:03,714 [INFO] GPT warmup fired for: hello hi
+2026-04-04 15:15:05,355 [INFO] Partial transcript: hello hi this is Prashant can you hear me
+2026-04-04 15:15:05,404 [INFO] GPT warmup fired for: hello hi this is Prashant can you hear me
+2026-04-04 15:15:05,806 [INFO] Final transcript: hello hi this is Prashant can you hear me
+2026-04-04 15:15:06,455 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:15:06,592 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:15:06,793 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:15:13,537 [INFO] Full AI response: Hi Prashant, I can hear you. How can I assist you today?
+2026-04-04 15:15:16,058 [INFO] Partial transcript: actually I want to book
+2026-04-04 15:15:16,078 [INFO] GPT warmup fired for: actually I want to book
+2026-04-04 15:15:16,952 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:15:17,894 [INFO] Partial transcript: actually I want to book an appointment for today
+2026-04-04 15:15:17,907 [INFO] GPT warmup fired for: actually I want to book an appointment for today
+2026-04-04 15:15:18,261 [INFO] Final transcript: actually I want to book an appointment for today so
+2026-04-04 15:15:19,098 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:15:19,284 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:15:38,870 [INFO] Full AI response: For scheduling appointments, it's best to contact the reception or use the healthcare facility's online booking system if available. If you need help with any symptoms or concerns before your appointment, I'm here to help.
+2026-04-04 15:15:41,568 [INFO] Partial transcript: broken
+2026-04-04 15:15:41,612 [INFO] GPT warmup fired for: broken
+2026-04-04 15:15:41,827 [INFO] Final transcript: broken leg
+2026-04-04 15:15:43,237 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:15:43,686 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:16:29,738 [INFO] Partial transcript: hey
+2026-04-04 15:16:29,787 [INFO] GPT warmup fired for: hey
+2026-04-04 15:16:31,204 [INFO] Final transcript: hey hi this is Prashant
+2026-04-04 15:16:32,021 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:16:32,705 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:16:37,558 [INFO] Full AI response: Hi Prashant! How can I assist you today?
+2026-04-04 15:16:40,304 [INFO] Partial transcript: broke my
+2026-04-04 15:16:40,357 [INFO] GPT warmup fired for: broke my
+2026-04-04 15:16:40,612 [INFO] Final transcript: broke my life
+2026-04-04 15:16:41,306 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:16:42,125 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:17:12,094 [INFO] Full AI response: I'm really sorry to hear that you're feeling this way. It sounds like you're going through a tough time. If you'd like to talk about any health concerns, I'm here to listen. However, if you're feeling overwhelmed or in distress, please reach out to a mental health professional or a support hotline for immediate help. Your well-being is important.
+2026-04-04 15:17:16,835 [INFO] Partial transcript: could you please tell me like
+2026-04-04 15:17:16,863 [INFO] GPT warmup fired for: could you please tell me like
+2026-04-04 15:17:17,718 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:17:18,269 [INFO] Final transcript: could you please tell me like top 10 doctors
+2026-04-04 15:17:19,090 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:58:44,074 [INFO] Partial transcript: hello mera naam
+2026-04-04 15:58:44,120 [INFO] GPT warmup fired for: hello mera naam
+2026-04-04 15:58:45,501 [INFO] Partial transcript: hello mera naam Prashant hai kya aapko
+2026-04-04 15:58:45,518 [INFO] GPT warmup fired for: hello mera naam Prashant hai kya aapko
+2026-04-04 15:58:45,655 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:58:46,353 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:58:46,738 [INFO] Final transcript: hello mera naam Prashant hai kya aapko meri awaaz a rahi hai
+2026-04-04 15:58:47,655 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:59:02,680 [INFO] Full AI response: Hello Prashant, ji haan, mujhe aapki awaaz theek se sunayi de rahi hai. Aap kaise hai aaj? Kya main aapki kisi tarah se madad kar sakta hoon?
+2026-04-04 15:59:06,814 [INFO] Partial transcript: main Achcha hun actually
+2026-04-04 15:59:06,853 [INFO] GPT warmup fired for: main Achcha hun actually
+2026-04-04 15:59:08,071 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:59:08,144 [INFO] Final transcript: main Achcha hun actually Mera Kya Hai Ki Mere
+2026-04-04 15:59:08,959 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:59:54,206 [INFO] Partial transcript: hello
+2026-04-04 15:59:54,220 [INFO] GPT warmup fired for: hello
+2026-04-04 15:59:55,685 [INFO] Final transcript: hello aapko Marwadi aati hai kya
+2026-04-04 15:59:55,884 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-04-04 15:59:56,761 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"

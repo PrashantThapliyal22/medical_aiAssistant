@@ -1,0 +1,32 @@
+# Medical Voice AI — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core AI
+openai>=1.30.0             # OpenAI GPT API client
+
+# Speech Recognition (STT)
+SpeechRecognition>=3.10.0  # Google STT wrapper
+pyaudio>=0.2.14            # Microphone access (requires PortAudio system lib)
+
+# Text-to-Speech (TTS)
+gTTS>=2.5.1                # Google Text-to-Speech
+
+# Audio Playback
+pygame>=2.5.2              # MP3 playback for TTS output
+
+# Numerical audio processing
+numpy>=1.26.0              # RMS calculation for silence detection
+
+# ─── Optional: Offline / Local STT (Whisper) ──────────────────────────────
+# Uncomment if you want fully offline speech recognition:
+# openai-whisper>=20231117
+# torch>=2.0.0
+
+# ─── Optional: Better offline TTS ─────────────────────────────────────────
+# Uncomment for fully offline TTS (no internet needed):
+# pyttsx3>=2.90
+
+# ─── System-level dependencies (install separately) ───────────────────────
+# macOS:   brew install portaudio
+# Ubuntu:  sudo apt-get install portaudio19-dev python3-pyaudio
+# Windows: pip install pipwin && pipwin install pyaudio
