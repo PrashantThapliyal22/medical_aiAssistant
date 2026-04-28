@@ -1,0 +1,282 @@
+/* ── Layout ──────────────────────────────────────────────────── */
+.super-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.super-header {
+  background: #1e293b;
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.super-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.super-header__logo {
+  width: 44px;
+  height: 44px;
+  background: #4f46e5;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.super-header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.super-header p {
+  margin: .2rem 0 0;
+  font-size: .8rem;
+  color: #94a3b8;
+}
+
+.super-badge {
+  background: #f59e0b;
+  color: #78350f;
+  font-size: .6rem;
+  font-weight: 800;
+  padding: .15rem .45rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  vertical-align: middle;
+  margin-left: .35rem;
+}
+
+.super-header__actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.super-logout {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #94a3b8;
+  padding: .5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .85rem;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.super-logout:hover { background: #334155; color: #fff; }
+
+/* ── Stats Row ───────────────────────────────────────────────── */
+.super-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+}
+
+.super-stat-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.super-stat-card--green .super-stat-card__num { color: #16a34a; }
+
+.super-stat-card__num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1;
+}
+.super-stat-card__label {
+  font-size: .8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ── Content ─────────────────────────────────────────────────── */
+.super-content {
+  padding: 0 2rem 2rem;
+}
+
+.super-content .card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.super-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.super-card-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+.super-hint {
+  font-size: .78rem;
+  color: #94a3b8;
+}
+
+/* ── Table Rows ──────────────────────────────────────────────── */
+.super-clinic-row {
+  cursor: pointer;
+  transition: background .1s;
+}
+.super-clinic-row:hover { background: #f8fafc; }
+.super-clinic-row--expanded > td { background: #f0f4ff; }
+
+.super-date-cell { font-size: .78rem; color: #94a3b8; }
+
+.super-actions {
+  display: flex;
+  gap: .4rem;
+}
+
+/* ── Badges ──────────────────────────────────────────────────── */
+.super-plan-badge {
+  font-size: .75rem;
+  font-weight: 600;
+  background: #ede9fe;
+  color: #5b21b6;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.super-status-badge {
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+}
+.super-status-badge--active    { background: #dcfce7; color: #15803d; }
+.super-status-badge--cancelled { background: #fee2e2; color: #b91c1c; }
+.super-status-badge--past_due  { background: #fef3c7; color: #b45309; }
+.super-status-badge--none      { background: #f1f5f9; color: #94a3b8; }
+
+/* ── Detail Expansion ────────────────────────────────────────── */
+.super-detail-row > td {
+  padding: 0 !important;
+  border-top: none !important;
+}
+
+.super-detail-loading {
+  text-align: center;
+  color: #94a3b8;
+  font-size: .875rem;
+  padding: 1rem !important;
+  background: #f8fafc;
+}
+
+.super-detail-panel {
+  padding: 1.25rem 1.5rem;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.super-detail-section h4 {
+  margin: 0 0 .6rem;
+  font-size: .75rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.super-users-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.super-empty-hint {
+  font-size: .8rem;
+  color: #94a3b8;
+}
+
+.super-user-chip {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: .4rem .75rem;
+  font-size: .8rem;
+}
+.super-user-chip strong { color: #1e293b; }
+.super-user-chip > span:nth-child(2) { color: #64748b; }
+
+.super-role-badge {
+  font-size: .7rem;
+  font-weight: 700;
+  padding: .1rem .4rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+.super-role-badge--admin  { background: #dbeafe; color: #1e40af; }
+.super-role-badge--doctor { background: #d1fae5; color: #065f46; }
+.super-role-badge--staff  { background: #fef9c3; color: #713f12; }
+
+.super-detail-stats {
+  display: flex;
+  gap: .75rem;
+  flex-shrink: 0;
+}
+
+.super-mini-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: .85rem 1.1rem;
+  min-width: 80px;
+}
+.super-mini-stat span {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1;
+}
+.super-mini-stat label {
+  font-size: .7rem;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-top: .3rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .super-header { padding: 1rem; }
+  .super-stats-row { grid-template-columns: repeat(2, 1fr); padding: 1rem; }
+  .super-content { padding: 0 1rem 1rem; }
+  .super-detail-panel { grid-template-columns: 1fr; }
+  .super-detail-stats { justify-content: flex-start; }
+}

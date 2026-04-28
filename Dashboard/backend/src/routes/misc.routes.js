@@ -1,0 +1,46 @@
+const { Router } = require('express');
+const { overview }                           = require('../controllers/analytics.controller');
+const { search }                             = require('../controllers/search.controller');
+const { getClinic, updateClinic, getUsers,
+        inviteUser, updatePassword }         = require('../controllers/settings.controller');
+const { getOnboarding, completeOnboarding,
+        updateClinicProfile }               = require('../controllers/onboarding.controller');
+const audit                                 = require('../services/audit.service');
+const { authenticate, authorize }           = require('../middleware/auth');
+const { requireActiveSubscription }         = require('../middleware/subscriptionGuard');
+
+const router = Router();
+router.use(authenticate);
+router.use(requireActiveSubscription);
+
+// ── Analytics ────────────────────────────────────────
+router.get('/analytics/overview', overview);
+
+// ── Search ───────────────────────────────────────────
+router.get('/search', search);
+
+// ── Onboarding ───────────────────────────────────────
+router.get('/onboarding',          getOnboarding);
+router.post('/onboarding/complete', authorize('admin'), completeOnboarding);
+router.patch('/onboarding/profile', authorize('admin'), updateClinicProfile);
+
+// ── Audit Log ────────────────────────────────────────
+router.get('/audit-logs', authorize('admin'), async (req, res) => {
+  const { entity, userId, limit = 25, offset = 0 } = req.query;
+  const logs = await audit.list(req.user.clinicId, {
+    entity,
+    userId,
+    limit:  Math.min(parseInt(limit), 100),
+    offset: parseInt(offset),
+  });
+  res.json({ logs });
+});
+
+// ── Settings ─────────────────────────────────────────
+router.get('/settings/clinic',    getClinic);
+router.put('/settings/clinic',    authorize('admin'), updateClinic);
+router.get('/settings/users',     authorize('admin'), getUsers);
+router.post('/settings/users',    authorize('admin'), inviteUser);
+router.post('/settings/password', updatePassword);
+
+module.exports = router;

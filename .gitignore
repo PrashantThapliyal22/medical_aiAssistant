@@ -1,1 +1,41 @@
+# ── Dependencies ──────────────────────────────────────
+node_modules/
+
+# ── Environment / secrets ─────────────────────────────
 .env
+.env.*
+!.env.example
+
+# ── Dashboard (ClinicOS) ───────────────────────────────
+Dashboard/backend/uploads/
+Dashboard/frontend/build/
+Dashboard/frontend/.cache/
+
+# ── Credentials / sensitive data ──────────────────────
+login.csv
+*.csv
+
+# ── Test / coverage ───────────────────────────────────
+coverage/
+*.lcov
+
+# ── Logs ──────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── OS ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editors ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.orig
+
+# ── Docker overrides ──────────────────────────────────
+docker-compose.override.yml

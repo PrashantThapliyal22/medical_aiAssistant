@@ -1,0 +1,34 @@
+.action-pill {
+  display: inline-block;
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.audit-time  { font-size: .78rem; color: #64748b; white-space: nowrap; }
+.audit-user  { display: block; font-weight: 600; color: #0f172a; font-size: .85rem; }
+.audit-email { display: block; font-size: .72rem; color: #94a3b8; }
+.audit-entity { font-size: .85rem; color: #334155; }
+.audit-meta  {
+  font-size: .72rem;
+  background: #f8fafc;
+  padding: .2rem .45rem;
+  border-radius: 4px;
+  color: #475569;
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+.audit-ip    { font-size: .75rem; color: #94a3b8; font-family: monospace; }
+
+.audit-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f1f5f9;
+  margin-top: 1rem;
+}
+.audit-page-label { font-size: .875rem; color: #64748b; }

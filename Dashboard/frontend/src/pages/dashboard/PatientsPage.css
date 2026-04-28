@@ -1,0 +1,31 @@
+.patients-toolbar { margin-bottom: .5rem; }
+.patients-search  { max-width: 360px; }
+
+.patients-name-link {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+.patients-name-link:hover { text-decoration: underline; }
+
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  display: grid; place-items: center;
+  z-index: 100; padding: 1rem;
+}
+.modal {
+  background: #fff; border-radius: 16px;
+  width: 100%; max-width: 480px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.2);
+}
+.modal__header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.modal__header h3 { font-size: 1rem; font-weight: 700; }
+.modal__close { background: none; border: none; font-size: 1rem; cursor: pointer; color: #94a3b8; }
+.modal__body  { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; }
+.modal__actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: .5rem; }
+.modal--wide { max-width: 680px; }

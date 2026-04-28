@@ -1,0 +1,59 @@
+import { useState, useEffect } from 'react';
+import { Outlet, useNavigate } from 'react-router-dom';
+import Sidebar      from './Sidebar';
+import GlobalSearch from '../common/GlobalSearch';
+import { api }      from '../../api/client';
+import './DashboardLayout.css';
+
+function SubscriptionBanner({ status }) {
+  const navigate = useNavigate();
+  if (!status || status === 'active' || status === 'trialing') return null;
+
+  const isCancelled = status === 'cancelled';
+  const msg = isCancelled
+    ? 'Your subscription has been cancelled — all features are disabled.'
+    : 'Your free trial has expired — all features are disabled.';
+
+  return (
+    <div className="sub-banner sub-banner--blocked">
+      <span>⚠ {msg}</span>
+      <button className="sub-banner__btn" onClick={() => navigate('/dashboard/subscription')}>
+        Renew / Upgrade →
+      </button>
+    </div>
+  );
+}
+
+export default function DashboardLayout() {
+  const [sidebarOpen,  setSidebarOpen]  = useState(false);
+  const [subStatus,    setSubStatus]    = useState(null);
+
+  useEffect(() => {
+    api.get('/subscription')
+      .then(d => setSubStatus(d.status))
+      .catch(() => {});
+  }, []);
+
+  return (
+    <div className="shell">
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+
+      <div className="shell__right">
+        <SubscriptionBanner status={subStatus} />
+        <header className="shell__topbar">
+          <button
+            className="shell__hamburger"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open menu"
+          >
+            <span /><span /><span />
+          </button>
+          <GlobalSearch />
+        </header>
+        <main className="shell__content">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
