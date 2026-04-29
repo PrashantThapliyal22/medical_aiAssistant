@@ -2,8 +2,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { useAuth }  from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { superApi } from '../../api/super';
-import Button from '../../components/common/Button';
-import Input  from '../../components/common/Input';
+import Button       from '../../components/common/Button';
+import Input        from '../../components/common/Input';
+import ConfirmModal from '../../components/common/ConfirmModal';
 import './SuperAdminPage.css';
 
 /* ── Add Clinic Modal ─────────────────────────────────────────── */
@@ -159,6 +160,7 @@ export default function SuperAdminPage() {
   const [loading,    setLoading]    = useState(true);
   const [showModal,  setShowModal]  = useState(false);
   const [expandedId, setExpandedId] = useState(null);
+  const [confirm,    setConfirm]    = useState(null);
 
   const loadClinics = useCallback(async () => {
     try {
@@ -174,15 +176,23 @@ export default function SuperAdminPage() {
 
   useEffect(() => { loadClinics(); }, [loadClinics]);
 
-  const handleRevoke = async (clinic) => {
-    if (!window.confirm(`Revoke subscription for "${clinic.name}"?\nThey will lose access to paid features.`)) return;
-    try {
-      await superApi.revokeSubscription(clinic.id);
-      toast.showToast(`Subscription revoked for ${clinic.name}`, 'success');
-      loadClinics();
-    } catch (err) {
-      toast.showToast(err.message, 'error');
-    }
+  const handleRevoke = (clinic) => {
+    setConfirm({
+      title:        'Revoke Subscription?',
+      message:      `Revoke subscription for "${clinic.name}"? They will lose access to paid features.`,
+      confirmLabel: 'Revoke',
+      variant:      'danger',
+      onConfirm:    async () => {
+        setConfirm(null);
+        try {
+          await superApi.revokeSubscription(clinic.id);
+          toast.showToast(`Subscription revoked for ${clinic.name}`, 'success');
+          loadClinics();
+        } catch (err) {
+          toast.showToast(err.message, 'error');
+        }
+      },
+    });
   };
 
   const handleRestore = async (clinic) => {
@@ -195,18 +205,24 @@ export default function SuperAdminPage() {
     }
   };
 
-  const handleDelete = async (clinic) => {
-    if (!window.confirm(
-      `DELETE clinic "${clinic.name}" and ALL its data?\n\nThis includes all patients, appointments, bills, and users. This CANNOT be undone.`
-    )) return;
-    try {
-      await superApi.deleteClinic(clinic.id);
-      toast.showToast(`${clinic.name} permanently deleted`, 'success');
-      if (expandedId === clinic.id) setExpandedId(null);
-      loadClinics();
-    } catch (err) {
-      toast.showToast(err.message, 'error');
-    }
+  const handleDelete = (clinic) => {
+    setConfirm({
+      title:        'Delete Clinic?',
+      message:      `Permanently delete "${clinic.name}" and ALL its data? This includes all patients, appointments, bills, and users. This CANNOT be undone.`,
+      confirmLabel: 'Delete Forever',
+      variant:      'danger',
+      onConfirm:    async () => {
+        setConfirm(null);
+        try {
+          await superApi.deleteClinic(clinic.id);
+          toast.showToast(`${clinic.name} permanently deleted`, 'success');
+          if (expandedId === clinic.id) setExpandedId(null);
+          loadClinics();
+        } catch (err) {
+          toast.showToast(err.message, 'error');
+        }
+      },
+    });
   };
 
   const toggleExpand = (id) => setExpandedId(prev => prev === id ? null : id);
@@ -304,6 +320,17 @@ export default function SuperAdminPage() {
 
       {showModal && (
         <AddClinicModal onClose={() => setShowModal(false)} onSuccess={loadClinics} />
+      )}
+
+      {confirm && (
+        <ConfirmModal
+          title={confirm.title}
+          message={confirm.message}
+          confirmLabel={confirm.confirmLabel}
+          variant={confirm.variant}
+          onConfirm={confirm.onConfirm}
+          onCancel={() => setConfirm(null)}
+        />
       )}
     </div>
   );

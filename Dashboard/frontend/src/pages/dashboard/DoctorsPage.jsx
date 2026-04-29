@@ -1,8 +1,10 @@
-import { useState }  from 'react';
-import { useAuth }   from '../../contexts/AuthContext';
-import { useToast }  from '../../contexts/ToastContext';
-import { useDoctors }   from '../../hooks/useDoctors';
-import Button           from '../../components/common/Button';
+import { useState }       from 'react';
+import { useNavigate }   from 'react-router-dom';
+import { useAuth }       from '../../contexts/AuthContext';
+import { useToast }      from '../../contexts/ToastContext';
+import { useDoctors }    from '../../hooks/useDoctors';
+import Button            from '../../components/common/Button';
+import ConfirmModal      from '../../components/common/ConfirmModal';
 import Input            from '../../components/common/Input';
 import StatusBadge      from '../../components/common/StatusBadge';
 import './DoctorsPage.css';
@@ -136,20 +138,29 @@ function DoctorModal({ onClose, onCreate }) {
 }
 
 export default function DoctorsPage() {
-  const toast = useToast();
+  const toast    = useToast();
+  const navigate = useNavigate();
   const { doctors, loading, error, create, remove } = useDoctors();
   const [showModal, setShowModal] = useState(false);
+  const [confirm,   setConfirm]   = useState(null);
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
 
-  const handleRemove = async (id, name) => {
-    if (!window.confirm(`Delete Dr. ${name}? This cannot be undone.`)) return;
-    try {
-      await remove(id);
-      toast.showToast(`Dr. ${name} removed`, 'success');
-    } catch (err) {
-      toast.showToast(err.message, 'error');
-    }
+  const handleRemove = (id, name) => {
+    setConfirm({
+      title:        'Delete Doctor?',
+      message:      `Delete Dr. ${name} and all their schedule data? This cannot be undone.`,
+      confirmLabel: 'Delete',
+      onConfirm:    async () => {
+        setConfirm(null);
+        try {
+          await remove(id);
+          toast.showToast(`Dr. ${name} removed`, 'success');
+        } catch (err) {
+          toast.showToast(err.message, 'error');
+        }
+      },
+    });
   };
 
   return (
@@ -183,7 +194,7 @@ export default function DoctorsPage() {
                     <th>Available</th>
                     <th>Login</th>
                     <th>Status</th>
-                    {isAdmin && <th></th>}
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -205,16 +216,24 @@ export default function DoctorsPage() {
                         }
                       </td>
                       <td><StatusBadge value={d.is_active ? 'Active' : 'Inactive'} /></td>
-                      {isAdmin && (
-                        <td>
+                      <td>
+                        <div style={{ display:'flex', gap:'.5rem' }}>
                           <Button
-                            variant="danger" size="sm"
-                            onClick={() => handleRemove(d.id, d.name)}
+                            variant="secondary" size="sm"
+                            onClick={() => navigate(`/dashboard/doctors/${d.id}/schedule`)}
                           >
-                            Delete
+                            Schedule
                           </Button>
-                        </td>
-                      )}
+                          {isAdmin && (
+                            <Button
+                              variant="danger" size="sm"
+                              onClick={() => handleRemove(d.id, d.name)}
+                            >
+                              Delete
+                            </Button>
+                          )}
+                        </div>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -226,6 +245,16 @@ export default function DoctorsPage() {
 
       {showModal && (
         <DoctorModal onClose={() => setShowModal(false)} onCreate={create} />
+      )}
+
+      {confirm && (
+        <ConfirmModal
+          title={confirm.title}
+          message={confirm.message}
+          confirmLabel={confirm.confirmLabel}
+          onConfirm={confirm.onConfirm}
+          onCancel={() => setConfirm(null)}
+        />
       )}
     </div>
   );

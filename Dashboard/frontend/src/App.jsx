@@ -10,6 +10,7 @@ import DashboardPage               from './pages/dashboard/DashboardPage';
 import PatientsPage                from './pages/dashboard/PatientsPage';
 import PatientDetailPage           from './pages/dashboard/PatientDetailPage';
 import DoctorsPage                 from './pages/dashboard/DoctorsPage';
+import DoctorSchedulePage          from './pages/dashboard/DoctorSchedulePage';
 import AppointmentsPage            from './pages/dashboard/AppointmentsPage';
 import BillingPage                 from './pages/dashboard/BillingPage';
 import SettingsPage                from './pages/dashboard/SettingsPage';
@@ -61,7 +62,8 @@ export default function App() {
               <Route index                    element={<DashboardPage />} />
               <Route path="patients"          element={<PatientsPage />} />
               <Route path="patients/:id"      element={<PatientDetailPage />} />
-              <Route path="doctors"           element={<DoctorsPage />} />
+              <Route path="doctors"                  element={<DoctorsPage />} />
+              <Route path="doctors/:id/schedule"    element={<DoctorSchedulePage />} />
               <Route path="appointments"      element={<AppointmentsPage />} />
               <Route path="billing"           element={<BillingPage />} />
               <Route path="settings"          element={<SettingsPage />} />

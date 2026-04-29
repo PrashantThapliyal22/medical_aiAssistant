@@ -11,8 +11,9 @@
 .modal-backdrop {
   position: fixed; inset: 0;
   background: rgba(0,0,0,.45);
-  display: grid; place-items: center;
-  z-index: 100; padding: 1rem;
+  display: grid; place-items: start center;
+  z-index: 100; padding: 1.5rem 1rem;
+  overflow-y: auto;
 }
 .modal {
   background: #fff; border-radius: 16px;

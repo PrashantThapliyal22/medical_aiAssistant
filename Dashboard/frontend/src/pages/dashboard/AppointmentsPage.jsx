@@ -1,28 +1,165 @@
-import { useState }         from 'react';
-import { Link }             from 'react-router-dom';
-import { useAppointments }  from '../../hooks/useAppointments';
-import { useDoctors }       from '../../hooks/useDoctors';
-import { usePatients }      from '../../hooks/usePatients';
-import { useToast }         from '../../contexts/ToastContext';
-import Button               from '../../components/common/Button';
-import Input                from '../../components/common/Input';
-import StatusBadge          from '../../components/common/StatusBadge';
+import { useState, useEffect }  from 'react';
+import { Link }                  from 'react-router-dom';
+import { useAppointments }       from '../../hooks/useAppointments';
+import { useDoctors }            from '../../hooks/useDoctors';
+import { useToast }              from '../../contexts/ToastContext';
+import { scheduleApi }           from '../../api/schedule';
+import { patientApi }            from '../../api/patients';
+import Button                    from '../../components/common/Button';
+import Input                     from '../../components/common/Input';
+import StatusBadge               from '../../components/common/StatusBadge';
 
 const STATUS_OPTIONS = ['scheduled','confirmed','completed','cancelled','no_show'];
 
-function AppointmentModal({ onClose, onCreate, doctors, patients }) {
+/* ── Patient typeahead ────────────────────────────────────────── */
+function PatientSearch({ selected, onSelect }) {
+  const [query,     setQuery]     = useState('');
+  const [results,   setResults]   = useState([]);
+  const [open,      setOpen]      = useState(false);
+  const [searching, setSearching] = useState(false);
+
+  useEffect(() => {
+    if (query.trim().length < 2) { setResults([]); setOpen(false); return; }
+    setSearching(true);
+    const t = setTimeout(async () => {
+      try {
+        const { patients } = await patientApi.search(query.trim());
+        setResults(patients);
+        setOpen(true);
+      } catch {
+        setResults([]);
+      } finally {
+        setSearching(false);
+      }
+    }, 300);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  if (selected) {
+    return (
+      <div className="input-group">
+        <label className="input-label">Patient *</label>
+        <div className="patient-chip">
+          <strong className="patient-chip__name">{selected.name}</strong>
+          {selected.phone && <span className="patient-chip__phone">{selected.phone}</span>}
+          <button type="button" className="patient-chip__clear" onClick={() => onSelect(null)}>
+            ✕ change
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="input-group patient-search">
+      <label className="input-label">Patient *</label>
+      <div className="patient-search__wrap">
+        <input
+          type="text"
+          className="input-field"
+          placeholder="Type name or phone to search…"
+          value={query}
+          onChange={e => { setQuery(e.target.value); setOpen(false); }}
+          autoComplete="off"
+          onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onFocus={() => results.length > 0 && setOpen(true)}
+        />
+        {searching && <p className="patient-search__status">Searching…</p>}
+        {!searching && open && results.length === 0 && (
+          <p className="patient-search__status">No patients found.</p>
+        )}
+        {open && results.length > 0 && (
+          <ul className="patient-search__list">
+            {results.map(p => (
+              <li
+                key={p.id}
+                className="patient-search__item"
+                onMouseDown={e => { e.preventDefault(); onSelect(p); setQuery(''); setOpen(false); }}
+              >
+                <span className="patient-search__item-name">{p.name}</span>
+                {p.phone && <span className="patient-search__item-phone">{p.phone}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SlotPicker({ doctorId, date, onSelect, selectedSlot }) {
+  const [slots,   setSlots]   = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [info,    setInfo]    = useState(null);
+
+  useEffect(() => {
+    if (!doctorId || !date) { setSlots([]); setInfo(null); return; }
+    setLoading(true);
+    scheduleApi.getSlots(doctorId, date)
+      .then(res => {
+        setSlots(res.slots);
+        setInfo(res);
+      })
+      .catch(() => { setSlots([]); setInfo(null); })
+      .finally(() => setLoading(false));
+  }, [doctorId, date]);
+
+  if (!doctorId || !date) return null;
+  if (loading) return <p className="slot-hint">Loading available slots…</p>;
+  if (info?.reason === 'not_working')
+    return <p className="slot-hint slot-hint--warn">Doctor is not working on this day.</p>;
+  if (slots.length === 0)
+    return <p className="slot-hint slot-hint--warn">No available slots — all times are booked or blocked.</p>;
+
+  return (
+    <div className="slot-picker">
+      <p className="slot-picker__label">
+        Available slots ({info?.workingHours?.start}–{info?.workingHours?.end},&nbsp;
+        {info?.slotDuration} min each)
+      </p>
+      <div className="slot-grid">
+        {slots.map(t => (
+          <button
+            key={t}
+            type="button"
+            className={`slot-btn ${selectedSlot === t ? 'slot-btn--active' : ''}`}
+            onClick={() => onSelect(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AppointmentModal({ onClose, onCreate, doctors }) {
   const toast = useToast();
+  const [selectedPatient, setSelectedPatient] = useState(null);
   const [form, setForm] = useState({
-    patientId: '', doctorId: '', scheduledAt: '', durationMins: 30, reason: '',
+    doctorId: '', date: '', selectedSlot: '',
+    durationMins: 30, reason: '',
   });
   const [busy, setBusy] = useState(false);
   const set = (f) => (e) => setForm(v => ({ ...v, [f]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!selectedPatient) { toast.showToast('Please select a patient', 'error'); return; }
+    if (!form.date) { toast.showToast('Date is required', 'error'); return; }
+
+    const timeStr = form.selectedSlot || '09:00';
+    const scheduledAt = `${form.date}T${timeStr}:00`;
+
     setBusy(true);
     try {
-      await onCreate(form);
+      await onCreate({
+        patientId:    selectedPatient.id,
+        doctorId:     form.doctorId,
+        scheduledAt,
+        durationMins: form.durationMins,
+        reason:       form.reason,
+      });
       toast.showToast('Appointment booked', 'success');
       onClose();
     } catch (err) {
@@ -32,25 +169,26 @@ function AppointmentModal({ onClose, onCreate, doctors, patients }) {
     }
   };
 
+  const handleDoctorChange = (e) => {
+    setForm(v => ({ ...v, doctorId: e.target.value, selectedSlot: '' }));
+  };
+  const handleDateChange = (e) => {
+    setForm(v => ({ ...v, date: e.target.value, selectedSlot: '' }));
+  };
+
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={e => e.stopPropagation()}>
+      <div className="modal modal--wide" onClick={e => e.stopPropagation()}>
         <div className="modal__header">
           <h3>Book Appointment</h3>
           <button className="modal__close" onClick={onClose}>✕</button>
         </div>
         <form className="modal__body" onSubmit={handleSubmit}>
-          <div className="input-group">
-            <label className="input-label">Patient *</label>
-            <select className="input-field" value={form.patientId} onChange={set('patientId')} required>
-              <option value="">Select patient…</option>
-              {patients.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-          </div>
+          <PatientSearch selected={selectedPatient} onSelect={setSelectedPatient} />
 
           <div className="input-group">
             <label className="input-label">Doctor *</label>
-            <select className="input-field" value={form.doctorId} onChange={set('doctorId')} required>
+            <select className="input-field" value={form.doctorId} onChange={handleDoctorChange} required>
               <option value="">Select doctor…</option>
               {doctors.map(d => (
                 <option key={d.id} value={d.id}>{d.name} — {d.specialization || 'General'}</option>
@@ -59,16 +197,44 @@ function AppointmentModal({ onClose, onCreate, doctors, patients }) {
           </div>
 
           <Input
-            label="Date & Time *"
-            type="datetime-local"
-            value={form.scheduledAt}
-            onChange={set('scheduledAt')}
+            label="Date *"
+            type="date"
+            value={form.date}
+            onChange={handleDateChange}
             required
           />
+
+          {/* Slot picker — shown when doctor + date both selected */}
+          <SlotPicker
+            doctorId={form.doctorId}
+            date={form.date}
+            selectedSlot={form.selectedSlot}
+            onSelect={time => setForm(v => ({ ...v, selectedSlot: time }))}
+          />
+
+          {/* Show selected time or fallback manual entry */}
+          {form.selectedSlot ? (
+            <div className="selected-slot-display">
+              <span>Selected time:</span>
+              <strong>{form.selectedSlot}</strong>
+              <button type="button" className="clear-slot" onClick={() => setForm(v=>({...v, selectedSlot:''}))}>
+                change
+              </button>
+            </div>
+          ) : (
+            <Input
+              label={form.doctorId && form.date ? 'Or enter time manually' : 'Time *'}
+              type="time"
+              value={form.selectedSlot}
+              onChange={e => setForm(v => ({ ...v, selectedSlot: e.target.value }))}
+              required={!(form.doctorId && form.date)}
+            />
+          )}
+
           <Input
             label="Duration (minutes)"
             type="number"
-            min={15} max={180} step={15}
+            min={10} max={180} step={5}
             value={form.durationMins}
             onChange={set('durationMins')}
           />
@@ -96,7 +262,6 @@ export default function AppointmentsPage() {
     dateFilter ? { date: dateFilter } : {}
   );
   const { doctors }  = useDoctors();
-  const { patients } = usePatients();
   const [showModal, setShowModal] = useState(false);
 
   const fmt = (iso) => new Date(iso).toLocaleString('en-IN', {
@@ -200,7 +365,6 @@ export default function AppointmentsPage() {
           onClose={() => setShowModal(false)}
           onCreate={create}
           doctors={doctors}
-          patients={patients}
         />
       )}
     </div>

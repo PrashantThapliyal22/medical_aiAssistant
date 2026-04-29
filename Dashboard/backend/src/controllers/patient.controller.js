@@ -36,4 +36,19 @@ async function getById(req, res) {
   res.json({ patient: rows[0] });
 }
 
-module.exports = { list, create, getById };
+async function search(req, res) {
+  const q = (req.query.q || '').trim();
+  if (q.length < 2) return res.json({ patients: [] });
+  const like = `%${q}%`;
+  const { rows } = await query(
+    `SELECT id, name, email, phone
+     FROM patients
+     WHERE clinic_id = $1 AND (name ILIKE $2 OR phone ILIKE $2)
+     ORDER BY name
+     LIMIT 10`,
+    [req.user.clinicId, like]
+  );
+  res.json({ patients: rows });
+}
+
+module.exports = { list, create, getById, search };
