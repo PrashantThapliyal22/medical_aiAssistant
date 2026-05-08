@@ -91,6 +91,143 @@
   display: flex; flex-direction: column; align-items: flex-end; gap: .25rem;
 }
 
+/* Action buttons on each schedule row */
+.doctor-schedule-item__actions {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ds-action-btn {
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .3rem .55rem;
+  line-height: 1;
+  transition: opacity .15s, transform .1s;
+}
+.ds-action-btn:hover { opacity: .85; transform: scale(1.05); }
+
+.ds-action-btn--done   { background: #dcfce7; color: #15803d; }
+.ds-action-btn--noshow { background: #fee2e2; color: #b91c1c; }
+.ds-action-btn--rx     { background: #ede9fe; color: #6d28d9; letter-spacing: .02em; }
+.ds-action-btn--bill   { background: #fef9c3; color: #854d0e; font-size: .85rem; }
+
+/* ── Prescription modal ──────────────────────────────────────────────────── */
+
+/* Each drug is a card with two 2-col rows — fits comfortably in 560px modal */
+.rx-drug-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: .65rem .75rem;
+  margin-bottom: .5rem;
+}
+.rx-drug-card__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+  margin-bottom: .4rem;
+}
+.rx-drug-card__row:last-of-type { margin-bottom: 0; }
+
+/* Compact inputs inside modals */
+.rx-drug-card .input-field,
+.bill-item-row .input-field {
+  padding: .5rem .7rem;
+  font-size: .875rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rx-remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  transition: color .15s;
+}
+.rx-remove-btn { color: #cbd5e1; font-size: .875rem; padding: .25rem; }
+.rx-remove-btn:hover { color: #dc2626; }
+
+/* "Remove" text variant used in drug card */
+.rx-remove-btn--card {
+  color: #94a3b8;
+  font-size: .75rem;
+  font-weight: 500;
+  padding: .35rem 0 0;
+  display: block;
+}
+.rx-remove-btn--card:hover { color: #dc2626; }
+
+.rx-add-btn {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  cursor: pointer;
+  font-size: .8rem;
+  font-weight: 600;
+  padding: .3rem 0;
+}
+.rx-add-btn:hover { text-decoration: underline; }
+
+/* ── Bill modal ──────────────────────────────────────────────────────────── */
+
+/* 3-col grid: description fills remaining, qty and price fixed */
+.bill-item-header {
+  display: grid;
+  grid-template-columns: 1fr 60px 100px 28px;
+  gap: .5rem;
+  padding: 0 0 .3rem;
+  font-size: .72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.bill-item-row {
+  display: grid;
+  grid-template-columns: 1fr 60px 100px 28px;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: .4rem;
+}
+
+.bill-summary {
+  border-top: 1px solid #e2e8f0;
+  padding-top: .875rem;
+  margin-top: .25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.bill-summary__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: .875rem;
+  color: #64748b;
+}
+.bill-summary__row--total {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  border-top: 1px solid #e2e8f0;
+  padding-top: .5rem;
+  margin-top: .15rem;
+}
+
+@media (max-width: 600px) {
+  .doctor-schedule-item__actions { display: none; }
+  .rx-drug-card__row { grid-template-columns: 1fr; }
+  .bill-item-header  { grid-template-columns: 1fr 50px 28px; }
+  .bill-item-row     { grid-template-columns: 1fr 50px 28px; }
+  .bill-item-row .input-field:nth-child(3) { display: none; }
+}
+
 /* ── Reminder settings ────────────────────────────────────────────────────── */
 .reminder-toggle { margin-bottom: 1rem; }
 .reminder-toggle__label {

@@ -142,12 +142,20 @@ export default function BillingPage() {
   const { patients } = usePatients();
   const [showModal, setShowModal] = useState(false);
   const [filter,    setFilter]    = useState('');
+  const [searchQ,   setSearchQ]   = useState('');
   const [page,      setPage]      = useState(1);
   const [pageSize,  setPageSize]  = useState(20);
 
-  const filtered = filter ? bills.filter(b => b.status === filter) : bills;
+  const filtered = bills.filter(b => {
+    const q = searchQ.trim().toLowerCase();
+    const matchSearch = !q ||
+      b.patient_name?.toLowerCase().includes(q) ||
+      b.bill_number?.toLowerCase().includes(q);
+    const matchStatus = !filter || b.status === filter;
+    return matchSearch && matchStatus;
+  });
 
-  useEffect(() => { setPage(1); }, [filter]);
+  useEffect(() => { setPage(1); }, [filter, searchQ]);
 
   const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
 
@@ -172,11 +180,18 @@ export default function BillingPage() {
         <div>
           <h1 className="page-title">Billing</h1>
           <p className="page-subtitle">
-            {filter ? `${filtered.length} of ${bills.length}` : bills.length} bills
+            {(searchQ || filter) ? `${filtered.length} of ${bills.length}` : bills.length} bills
             {' '}· ₹{totalRevenue.toLocaleString('en-IN')} collected
           </p>
         </div>
-        <div style={{ display:'flex', gap:'.75rem', alignItems:'center' }}>
+        <div style={{ display:'flex', gap:'.75rem', alignItems:'center', flexWrap:'wrap' }}>
+          <input
+            className="input-field"
+            style={{ padding:'.55rem .9rem', fontSize:'.875rem', minWidth:'180px' }}
+            placeholder="Search patient or bill #…"
+            value={searchQ}
+            onChange={e => setSearchQ(e.target.value)}
+          />
           <select
             className="input-field"
             style={{ padding:'.55rem .9rem', fontSize:'.875rem' }}
@@ -186,6 +201,14 @@ export default function BillingPage() {
             <option value="">All statuses</option>
             {BILL_STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
+          {(searchQ || filter) && (
+            <button
+              className="btn btn--ghost btn--sm"
+              onClick={() => { setSearchQ(''); setFilter(''); }}
+            >
+              Clear
+            </button>
+          )}
           <Button onClick={() => setShowModal(true)}>+ New Bill</Button>
         </div>
       </div>
@@ -196,8 +219,8 @@ export default function BillingPage() {
         {!loading && !error && (
           filtered.length === 0 ? (
             <div className="empty-state">
-              <h3>No bills found</h3>
-              <p>Create your first bill with "+ New Bill".</p>
+              <h3>{(searchQ || filter) ? 'No matches found' : 'No bills yet'}</h3>
+              <p>{(searchQ || filter) ? 'Try a different name, bill number, or status.' : 'Create your first bill with "+ New Bill".'}</p>
             </div>
           ) : (
             <div className="table-wrap">

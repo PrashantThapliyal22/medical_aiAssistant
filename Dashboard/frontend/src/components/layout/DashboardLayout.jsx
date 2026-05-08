@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import Sidebar      from './Sidebar';
 import GlobalSearch from '../common/GlobalSearch';
+import { useTheme } from '../../contexts/ThemeContext';
 import { api }      from '../../api/client';
 import './DashboardLayout.css';
 
@@ -27,6 +28,7 @@ function SubscriptionBanner({ status }) {
 export default function DashboardLayout() {
   const [sidebarOpen,  setSidebarOpen]  = useState(false);
   const [subStatus,    setSubStatus]    = useState(null);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     api.get('/subscription')
@@ -49,6 +51,14 @@ export default function DashboardLayout() {
             <span /><span /><span />
           </button>
           <GlobalSearch />
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            aria-label="Toggle theme"
+          >
+            {theme === 'light' ? '🌙' : '☀️'}
+          </button>
         </header>
         <main className="shell__content">
           <Outlet />

@@ -1,7 +1,9 @@
 const { Router } = require('express');
 const { overview }                           = require('../controllers/analytics.controller');
 const { search }                             = require('../controllers/search.controller');
-const { getClinic, updateClinic, getUsers,
+const { avatarUpload, uploadAvatarHandler,
+        getMe, updateMe,
+        getClinic, updateClinic, getUsers,
         inviteUser, updateUser, removeUser,
         updatePassword,
         getReminders, updateReminders }      = require('../controllers/settings.controller');
@@ -39,6 +41,11 @@ router.get('/audit-logs', authorize('admin'), async (req, res) => {
 });
 
 // ── Settings ─────────────────────────────────────────
+router.get('/settings/me',         getMe);
+router.put('/settings/me',         updateMe);
+router.post('/settings/me/avatar', (req, res, next) => {
+  avatarUpload(req, res, err => err ? res.status(400).json({ error: err.message }) : next());
+}, uploadAvatarHandler);
 router.get('/settings/clinic',     getClinic);
 router.put('/settings/clinic',     authorize('admin'), updateClinic);
 router.get('/settings/users',      authorize('admin'), getUsers);

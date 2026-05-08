@@ -22,9 +22,26 @@
 .shell__content {
   flex: 1;
   overflow-y: auto;
-  background: #f8fafc;
+  background: var(--bg-page);
   padding: 2rem 2.5rem;
 }
+
+.theme-toggle {
+  background: rgba(255,255,255,.1);
+  border: none;
+  color: rgba(255,255,255,.8);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  transition: background .15s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.theme-toggle:hover { background: rgba(255,255,255,.2); }
 
 /* ── Subscription banner ─────────────────────────────────────────────────── */
 .sub-banner {

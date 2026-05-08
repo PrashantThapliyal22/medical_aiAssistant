@@ -36,6 +36,7 @@ async function runMigrations() {
   await query(`CREATE INDEX IF NOT EXISTS idx_rx_patient ON prescriptions(patient_id)`);
   await query(`CREATE INDEX IF NOT EXISTS idx_rx_items   ON prescription_items(prescription_id)`);
   await query(`ALTER TABLE patients ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`);
+  await query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT`);
 }
 
 async function start() {

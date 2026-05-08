@@ -100,19 +100,25 @@ npm start
 
 | Role       | Email                | Password    |
 |------------|----------------------|-------------|
-| Admin      | admin@sunrise.com    | password123 |
-| Doctor     | priya@sunrise.com    | password123 |
-| Staff      | neha@sunrise.com     | password123 |
-| Superadmin | aman@clinic.com      | password123 |
+| Admin      | admin@sunrise.com    | Demo@1234   |
+| Doctor     | priya@sunrise.com    | Demo@1234   |
+| Staff      | neha@sunrise.com     | Demo@1234   |
+| Superadmin | aman@clinic.com      | Demo@1234   |
 
 > Superadmin logs in to `/super` and can manage all clinics.
 
 ### Features
 
-- Patient management with detail pages (appointments, bills, documents)
-- Doctor management with optional login accounts
+- Patient management with detail pages (appointments, bills, documents, prescriptions)
+- Doctor management with optional login accounts; auto-links user account on creation
+- Doctor schedule blocks and per-doctor appointment duration settings
 - Appointment scheduling with Google Calendar links + ICS download
-- Billing with itemised invoices
+- Doctor dashboard: inline status changes + quick Rx/Bill creation from appointment rows
+- Billing with itemised invoices; search by patient name or bill number
+- Prescription management per patient
+- Staff management (admin can add/edit/delete team members)
+- Settings: tabbed per-role (Profile for all, General/Team/Notifications/Integrations for admin, Security for all)
+- Profile editing for doctors and staff (name, email, specialization, phone)
 - Subscription plans (Starter / Professional / Enterprise) with enforcement
 - Role-based access: Admin, Doctor, Staff, Superadmin
 - Global search, audit log, WhatsApp notifications (via Twilio)

@@ -6,17 +6,17 @@
 .input-label {
   font-size: .8rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-4, #475569);
   text-transform: uppercase;
   letter-spacing: .04em;
 }
 .input-field {
   padding: .7rem 1rem;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--border, #e2e8f0);
   border-radius: 8px;
   font-size: .95rem;
-  color: #1e293b;
-  background: #fff;
+  color: var(--text-2, #1e293b);
+  background: var(--bg-input, #fff);
   transition: border-color .15s, box-shadow .15s;
   outline: none;
 }

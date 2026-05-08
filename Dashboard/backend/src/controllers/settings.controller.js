@@ -1,6 +1,30 @@
 const bcrypt   = require('bcryptjs');
+const path     = require('path');
+const fs       = require('fs');
+const multer   = require('multer');
 const { query } = require('../config/database');
 const subSvc   = require('../services/subscription.service');
+
+const _avatarStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => {
+    const dir = path.join(process.cwd(), 'uploads', 'avatars');
+    fs.mkdirSync(dir, { recursive: true });
+    cb(null, dir);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
+    cb(null, `${req.user.userId}${ext}`);
+  },
+});
+
+const avatarUpload = multer({
+  storage: _avatarStorage,
+  limits: { fileSize: 2 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype)) cb(null, true);
+    else cb(new Error('Only JPEG, PNG, or WebP images are allowed'));
+  },
+}).single('avatar');
 
 async function getClinic(req, res) {
   const { rows } = await query(
@@ -20,6 +44,64 @@ async function updateClinic(req, res) {
     [name, req.user.clinicId]
   );
   res.json({ clinic: rows[0] });
+}
+
+async function uploadAvatarHandler(req, res) {
+  if (!req.file) return res.status(400).json({ error: 'No image file provided' });
+  const avatarUrl = `/uploads/avatars/${req.file.filename}`;
+  await query(
+    `UPDATE users SET avatar_url = $1, updated_at = NOW() WHERE id = $2`,
+    [avatarUrl, req.user.userId]
+  );
+  res.json({ avatar_url: avatarUrl });
+}
+
+async function getMe(req, res) {
+  const { rows } = await query(
+    `SELECT id, name, email, role, avatar_url, created_at FROM users WHERE id = $1`,
+    [req.user.userId]
+  );
+  if (!rows[0]) return res.status(404).json({ error: 'User not found' });
+
+  let doctorProfile = null;
+  if (rows[0].role === 'doctor') {
+    const { rows: dr } = await query(
+      `SELECT id, name, specialization, phone, email, available_days
+       FROM doctors WHERE user_id = $1 AND clinic_id = $2`,
+      [req.user.userId, req.user.clinicId]
+    );
+    doctorProfile = dr[0] || null;
+  }
+
+  res.json({ user: rows[0], doctorProfile });
+}
+
+async function updateMe(req, res) {
+  const { name, email, specialization, phone } = req.body;
+  if (!name) return res.status(400).json({ error: 'name is required' });
+
+  const { rows } = await query(
+    `UPDATE users SET name = $1, email = COALESCE($2, email), updated_at = NOW()
+     WHERE id = $3 RETURNING id, name, email, role, created_at`,
+    [name, email || null, req.user.userId]
+  );
+
+  let doctorProfile = null;
+  if (rows[0].role === 'doctor') {
+    const { rows: dr } = await query(
+      `UPDATE doctors
+       SET name = $1,
+           specialization = COALESCE($2, specialization),
+           phone = COALESCE($3, phone),
+           updated_at = NOW()
+       WHERE user_id = $4 AND clinic_id = $5
+       RETURNING id, name, specialization, phone, email, available_days`,
+      [name, specialization || null, phone || null, req.user.userId, req.user.clinicId]
+    );
+    doctorProfile = dr[0] || null;
+  }
+
+  res.json({ user: rows[0], doctorProfile });
 }
 
 async function getUsers(req, res) {
@@ -174,4 +256,4 @@ async function updateReminders(req, res) {
   res.json({ reminders: rows[0].reminder_settings });
 }
 
-module.exports = { getClinic, updateClinic, getUsers, inviteUser, updateUser, removeUser, updatePassword, getReminders, updateReminders };
+module.exports = { avatarUpload, uploadAvatarHandler, getMe, updateMe, getClinic, updateClinic, getUsers, inviteUser, updateUser, removeUser, updatePassword, getReminders, updateReminders };

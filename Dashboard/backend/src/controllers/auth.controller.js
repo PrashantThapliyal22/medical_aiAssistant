@@ -48,7 +48,7 @@ async function login(req, res) {
   }
 
   const { rows } = await query(
-    `SELECT id, clinic_id, name, email, password_hash, role FROM users WHERE email = $1`,
+    `SELECT id, clinic_id, name, email, password_hash, role, avatar_url FROM users WHERE email = $1`,
     [email]
   );
   const user = rows[0];
@@ -57,12 +57,12 @@ async function login(req, res) {
   }
 
   const token = sign({ userId: user.id, clinicId: user.clinic_id, role: user.role });
-  res.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
+  res.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role, avatar_url: user.avatar_url || null } });
 }
 
 async function me(req, res) {
   const { rows } = await query(
-    `SELECT id, clinic_id, name, email, role FROM users WHERE id = $1`,
+    `SELECT id, clinic_id, name, email, role, avatar_url FROM users WHERE id = $1`,
     [req.user.userId]
   );
   if (!rows[0]) return res.status(404).json({ error: 'User not found' });

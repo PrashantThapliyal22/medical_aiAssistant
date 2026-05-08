@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth }   from './contexts/AuthContext';
 import { ToastProvider }           from './contexts/ToastContext';
+import { ThemeProvider }           from './contexts/ThemeContext';
 import DashboardLayout             from './components/layout/DashboardLayout';
 import LoginPage                   from './pages/auth/LoginPage';
 import RegisterPage                from './pages/auth/RegisterPage';
@@ -46,6 +47,7 @@ function SuperRoute({ children }) {
 
 export default function App() {
   return (
+    <ThemeProvider>
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
@@ -84,5 +86,6 @@ export default function App() {
         </BrowserRouter>
       </ToastProvider>
     </AuthProvider>
+    </ThemeProvider>
   );
 }
