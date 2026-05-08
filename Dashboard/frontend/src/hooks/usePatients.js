@@ -27,5 +27,16 @@ export function usePatients() {
     return patient;
   }, []);
 
-  return { patients, loading, error, refetch: fetch, create };
+  const update = useCallback(async (id, data) => {
+    const { patient } = await patientApi.update(id, data);
+    setPatients(prev => prev.map(p => p.id === id ? { ...p, ...patient } : p));
+    return patient;
+  }, []);
+
+  const remove = useCallback(async (id) => {
+    await patientApi.delete(id);
+    setPatients(prev => prev.filter(p => p.id !== id));
+  }, []);
+
+  return { patients, loading, error, refetch: fetch, create, update, remove };
 }

@@ -51,4 +51,27 @@ async function search(req, res) {
   res.json({ patients: rows });
 }
 
-module.exports = { list, create, getById, search };
+async function update(req, res) {
+  const { name, email, phone, dateOfBirth } = req.body;
+  if (!name) return res.status(400).json({ error: 'name is required' });
+  const { rows } = await query(
+    `UPDATE patients
+     SET name = $1, email = $2, phone = $3, date_of_birth = $4, updated_at = NOW()
+     WHERE id = $5 AND clinic_id = $6
+     RETURNING *`,
+    [name, email || null, phone || null, dateOfBirth || null, req.params.id, req.user.clinicId]
+  );
+  if (!rows[0]) return res.status(404).json({ error: 'Patient not found' });
+  res.json({ patient: rows[0] });
+}
+
+async function remove(req, res) {
+  const { rowCount } = await query(
+    `DELETE FROM patients WHERE id = $1 AND clinic_id = $2`,
+    [req.params.id, req.user.clinicId]
+  );
+  if (!rowCount) return res.status(404).json({ error: 'Patient not found' });
+  res.json({ message: 'Patient deleted' });
+}
+
+module.exports = { list, create, getById, search, update, remove };

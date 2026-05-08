@@ -1,6 +1,17 @@
 .patients-toolbar { margin-bottom: .5rem; }
 .patients-search  { max-width: 360px; }
 
+.patients-row-actions { display: flex; gap: .4rem; }
+.row-action-btn {
+  font-size: .75rem; font-weight: 500;
+  padding: .25rem .6rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid #e2e8f0; background: #fff; color: #374151;
+  transition: background .15s, border-color .15s;
+}
+.row-action-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+.row-action-btn--danger { color: #dc2626; border-color: #fecaca; }
+.row-action-btn--danger:hover { background: #fef2f2; border-color: #fca5a5; }
+
 .patients-name-link {
   color: #4f46e5;
   text-decoration: none;

@@ -16,6 +16,7 @@ import BillingPage                 from './pages/dashboard/BillingPage';
 import SettingsPage                from './pages/dashboard/SettingsPage';
 import AuditPage                   from './pages/dashboard/AuditPage';
 import SubscriptionPage            from './pages/dashboard/SubscriptionPage';
+import StaffPage                   from './pages/dashboard/StaffPage';
 import SuperAdminPage              from './pages/super/SuperAdminPage';
 
 import './styles/global.css';
@@ -67,6 +68,7 @@ export default function App() {
               <Route path="appointments"      element={<AppointmentsPage />} />
               <Route path="billing"           element={<BillingPage />} />
               <Route path="settings"          element={<SettingsPage />} />
+              <Route path="staff"             element={<StaffPage />} />
               <Route path="audit"             element={<AuditPage />} />
               <Route path="subscription"      element={<SubscriptionPage />} />
             </Route>

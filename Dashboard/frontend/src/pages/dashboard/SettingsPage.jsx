@@ -171,6 +171,73 @@ function ChangePassword() {
   );
 }
 
+// ── Reminder Settings ─────────────────────────────────────────────────────────
+function ReminderSettings() {
+  const toast = useToast();
+  const [form, setForm] = useState({ enabled: false, channel: 'whatsapp', hours_before: 24 });
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    settingsApi.getReminders().then(({ reminders }) => setForm(reminders)).catch(() => {});
+  }, []);
+
+  const save = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const { reminders } = await settingsApi.updateReminders(form);
+      setForm(reminders);
+      toast.showToast('Reminder settings saved', 'success');
+    } catch (err) {
+      toast.showToast(err.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={save} className="settings-form">
+      <div className="reminder-toggle">
+        <label className="reminder-toggle__label">
+          <input
+            type="checkbox"
+            checked={form.enabled}
+            onChange={e => setForm(f => ({ ...f, enabled: e.target.checked }))}
+          />
+          <span>Enable appointment reminders</span>
+        </label>
+        <p className="settings-hint">
+          Automatically reminds patients before their appointment via the selected channel.
+          Runs every 30 minutes.
+        </p>
+      </div>
+
+      <div className="reminder-fields" style={{ opacity: form.enabled ? 1 : .45, pointerEvents: form.enabled ? 'auto' : 'none' }}>
+        <div className="input-group">
+          <label className="input-label">Channel</label>
+          <select className="input-field" value={form.channel}
+            onChange={e => setForm(f => ({ ...f, channel: e.target.value }))}>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="email">Email</option>
+            <option value="both">Both (WhatsApp + Email)</option>
+          </select>
+        </div>
+        <div className="input-group">
+          <label className="input-label">Send reminder how many hours before?</label>
+          <select className="input-field" value={form.hours_before}
+            onChange={e => setForm(f => ({ ...f, hours_before: Number(e.target.value) }))}>
+            {[1, 2, 6, 12, 24, 48].map(h => (
+              <option key={h} value={h}>{h === 1 ? '1 hour' : `${h} hours`}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <Button type="submit" loading={busy} size="sm">Save Reminder Settings</Button>
+    </form>
+  );
+}
+
 // ── Bot API Tokens ────────────────────────────────────────────────────────────
 function BotApiTokens() {
   const { user }  = useAuth();
@@ -349,6 +416,15 @@ export default function SettingsPage() {
         <Section title="Change Password">
           <ChangePassword />
         </Section>
+
+        {user?.role === 'admin' && (
+          <Section
+            title="Appointment Reminders"
+            description="Send automatic WhatsApp or email reminders to patients before their appointments."
+          >
+            <ReminderSettings />
+          </Section>
+        )}
 
         {user?.role === 'admin' && (
           <Section

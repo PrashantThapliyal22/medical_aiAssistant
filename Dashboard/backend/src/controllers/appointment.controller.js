@@ -9,7 +9,18 @@ const subSvc          = require('../services/subscription.service');
 const VALID_STATUSES = ['scheduled', 'confirmed', 'completed', 'cancelled', 'no_show'];
 
 async function list(req, res) {
-  const { date, doctorId, patientId, status } = req.query;
+  const { date, patientId, status } = req.query;
+  let { doctorId } = req.query;
+
+  // Doctors only see their own appointments
+  if (req.user.role === 'doctor') {
+    const { rows: dr } = await query(
+      `SELECT id FROM doctors WHERE user_id = $1 AND clinic_id = $2`,
+      [req.user.userId, req.user.clinicId]
+    );
+    if (!dr[0]) return res.json({ appointments: [] });
+    doctorId = dr[0].id;
+  }
 
   let sql = `
     SELECT
@@ -201,4 +212,40 @@ async function downloadICS(req, res) {
   res.send(ics);
 }
 
-module.exports = { list, create, getById, updateStatus, remove, downloadICS };
+async function updateNotes(req, res) {
+  const { notes } = req.body;
+  const { rows } = await query(
+    `UPDATE appointments SET notes = $1, updated_at = NOW()
+     WHERE id = $2 AND clinic_id = $3
+     RETURNING id, notes`,
+    [notes || null, req.params.id, req.user.clinicId]
+  );
+  if (!rows[0]) return res.status(404).json({ error: 'Appointment not found' });
+  res.json({ appointment: rows[0] });
+}
+
+async function getMyAppointments(req, res) {
+  const { rows: doctors } = await query(
+    `SELECT id FROM doctors WHERE user_id = $1 AND clinic_id = $2`,
+    [req.user.userId, req.user.clinicId]
+  );
+  if (!doctors[0]) return res.json({ appointments: [], doctorId: null });
+
+  const { date } = req.query;
+  const filterDate = date || new Date().toISOString().split('T')[0];
+
+  const { rows } = await query(
+    `SELECT a.id, a.scheduled_at, a.duration_mins, a.status, a.reason, a.notes,
+            p.id AS patient_id, p.name AS patient_name, p.phone AS patient_phone,
+            p.date_of_birth
+     FROM appointments a
+     JOIN patients p ON p.id = a.patient_id
+     WHERE a.clinic_id = $1 AND a.doctor_id = $2
+       AND a.scheduled_at::date = $3
+     ORDER BY a.scheduled_at ASC`,
+    [req.user.clinicId, doctors[0].id, filterDate]
+  );
+  res.json({ appointments: rows, doctorId: doctors[0].id });
+}
+
+module.exports = { list, create, getById, updateStatus, remove, downloadICS, updateNotes, getMyAppointments };

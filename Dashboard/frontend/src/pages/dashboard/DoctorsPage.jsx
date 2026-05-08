@@ -137,11 +137,89 @@ function DoctorModal({ onClose, onCreate }) {
   );
 }
 
+function EditDoctorModal({ doctor, onClose, onSave }) {
+  const toast = useToast();
+  const [form, setForm] = useState({
+    name:           doctor.name           || '',
+    specialization: doctor.specialization || '',
+    phone:          doctor.phone          || '',
+    email:          doctor.email          || '',
+    availableDays:  doctor.available_days || ['Mon','Tue','Wed','Thu','Fri'],
+    isActive:       doctor.is_active ?? true,
+  });
+  const [busy, setBusy] = useState(false);
+  const set = (f) => (e) => setForm(v => ({ ...v, [f]: e.target.value }));
+  const toggleDay = (day) =>
+    setForm(v => ({
+      ...v,
+      availableDays: v.availableDays.includes(day)
+        ? v.availableDays.filter(d => d !== day)
+        : [...v.availableDays, day],
+    }));
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await onSave(doctor.id, form);
+      toast.showToast('Doctor updated', 'success');
+      onClose();
+    } catch (err) {
+      toast.showToast(err.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal modal--wide" onClick={e => e.stopPropagation()}>
+        <div className="modal__header">
+          <h3>Edit Doctor</h3>
+          <button className="modal__close" onClick={onClose}>✕</button>
+        </div>
+        <form className="modal__body" onSubmit={handleSubmit}>
+          <Input label="Full Name *" value={form.name} onChange={set('name')} required autoFocus />
+          <Input label="Specialization" value={form.specialization} onChange={set('specialization')} placeholder="e.g. Cardiologist" />
+          <div className="doctor-modal-row">
+            <Input label="Email" value={form.email} onChange={set('email')} type="email" />
+            <Input label="Phone" value={form.phone} onChange={set('phone')} type="tel" />
+          </div>
+          <div>
+            <p className="days-label">Available Days</p>
+            <div className="days-grid">
+              {DAYS.map(d => (
+                <button key={d} type="button"
+                  className={`day-pill ${form.availableDays.includes(d) ? 'day-pill--on' : ''}`}
+                  onClick={() => toggleDay(d)}
+                >{d}</button>
+              ))}
+            </div>
+          </div>
+          <div className="input-group">
+            <label className="input-label">Status</label>
+            <select className="input-field" value={form.isActive ? 'active' : 'inactive'}
+              onChange={e => setForm(v => ({ ...v, isActive: e.target.value === 'active' }))}>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+          <div className="modal__actions">
+            <Button type="button" variant="secondary" onClick={onClose}>Cancel</Button>
+            <Button type="submit" loading={busy}>Save Changes</Button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function DoctorsPage() {
   const toast    = useToast();
   const navigate = useNavigate();
-  const { doctors, loading, error, create, remove } = useDoctors();
+  const { doctors, loading, error, create, update, remove } = useDoctors();
   const [showModal, setShowModal] = useState(false);
+  const [editing,   setEditing]   = useState(null);
   const [confirm,   setConfirm]   = useState(null);
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
@@ -226,6 +304,14 @@ export default function DoctorsPage() {
                           </Button>
                           {isAdmin && (
                             <Button
+                              variant="secondary" size="sm"
+                              onClick={() => setEditing(d)}
+                            >
+                              Edit
+                            </Button>
+                          )}
+                          {isAdmin && (
+                            <Button
                               variant="danger" size="sm"
                               onClick={() => handleRemove(d.id, d.name)}
                             >
@@ -245,6 +331,14 @@ export default function DoctorsPage() {
 
       {showModal && (
         <DoctorModal onClose={() => setShowModal(false)} onCreate={create} />
+      )}
+
+      {editing && (
+        <EditDoctorModal
+          doctor={editing}
+          onClose={() => setEditing(null)}
+          onSave={update}
+        />
       )}
 
       {confirm && (

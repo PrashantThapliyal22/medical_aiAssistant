@@ -116,4 +116,24 @@ async function appointmentRescheduled({ doctorPhone, doctorName, patientName, ol
   await send(doctorPhone, msg);
 }
 
-module.exports = { appointmentScheduled, appointmentCancelled, appointmentRescheduled };
+/**
+ * Remind patient of an upcoming appointment.
+ */
+async function patientReminder({ patientPhone, patientName, doctorName, scheduledAt, durationMins, reason, clinicName }) {
+  const msg = [
+    `🔔 *Appointment Reminder — ${clinicName}*`,
+    ``,
+    `Hi ${patientName}, your appointment is coming up:`,
+    ``,
+    `👨‍⚕️ Dr. ${doctorName}`,
+    `📅 ${fmtDate(scheduledAt)}`,
+    `⏱ Duration: ${durationMins} min`,
+    reason ? `📋 Reason: ${reason}` : null,
+    ``,
+    `Please arrive 10 minutes early. Reply CANCEL to cancel.`,
+  ].filter(l => l !== null).join('\n');
+
+  await send(patientPhone, msg);
+}
+
+module.exports = { appointmentScheduled, appointmentCancelled, appointmentRescheduled, patientReminder };

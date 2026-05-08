@@ -8,6 +8,7 @@ const NAV_ALL = [
   { to: '/dashboard/doctors',      label: 'Doctors',      icon: '🩺', roles: ['admin', 'staff'] },
   { to: '/dashboard/appointments', label: 'Appointments', icon: '📅', roles: ['admin', 'doctor', 'staff'] },
   { to: '/dashboard/billing',      label: 'Billing',      icon: '💳', roles: ['admin', 'staff'] },
+  { to: '/dashboard/staff',        label: 'Team',         icon: '👥', roles: ['admin'] },
   { to: '/dashboard/settings',     label: 'Settings',     icon: '⚙️', roles: ['admin'] },
   { to: '/dashboard/audit',        label: 'Audit Log',    icon: '📋', roles: ['admin'] },
   { to: '/dashboard/subscription', label: 'Subscription', icon: '⭐', roles: ['admin'] },

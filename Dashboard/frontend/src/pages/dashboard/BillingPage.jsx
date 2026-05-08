@@ -1,4 +1,4 @@
-import { useState }   from 'react';
+import { useState, useEffect } from 'react';
 import { Link }       from 'react-router-dom';
 import { useBills }   from '../../hooks/useBills';
 import { usePatients } from '../../hooks/usePatients';
@@ -6,6 +6,8 @@ import { useToast }   from '../../contexts/ToastContext';
 import Button          from '../../components/common/Button';
 import Input           from '../../components/common/Input';
 import StatusBadge     from '../../components/common/StatusBadge';
+import Pagination      from '../../components/common/Pagination';
+import { SkeletonTable } from '../../components/common/Skeleton';
 import './BillingPage.css';
 
 function LineItemRow({ item, onChange, onRemove }) {
@@ -139,9 +141,15 @@ export default function BillingPage() {
   const { bills, loading, error, create, updateStatus } = useBills();
   const { patients } = usePatients();
   const [showModal, setShowModal] = useState(false);
-  const [filter, setFilter]       = useState('');
+  const [filter,    setFilter]    = useState('');
+  const [page,      setPage]      = useState(1);
+  const [pageSize,  setPageSize]  = useState(20);
 
   const filtered = filter ? bills.filter(b => b.status === filter) : bills;
+
+  useEffect(() => { setPage(1); }, [filter]);
+
+  const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   const totalRevenue = bills
     .filter(b => b.status === 'paid')
@@ -164,7 +172,8 @@ export default function BillingPage() {
         <div>
           <h1 className="page-title">Billing</h1>
           <p className="page-subtitle">
-            {bills.length} bills · ₹{totalRevenue.toLocaleString('en-IN')} collected
+            {filter ? `${filtered.length} of ${bills.length}` : bills.length} bills
+            {' '}· ₹{totalRevenue.toLocaleString('en-IN')} collected
           </p>
         </div>
         <div style={{ display:'flex', gap:'.75rem', alignItems:'center' }}>
@@ -182,7 +191,7 @@ export default function BillingPage() {
       </div>
 
       <div className="card">
-        {loading && <div className="loading-state">Loading bills…</div>}
+        {loading && <SkeletonTable rows={8} cols={7} />}
         {error   && <div className="auth-error">{error}</div>}
         {!loading && !error && (
           filtered.length === 0 ? (
@@ -205,7 +214,7 @@ export default function BillingPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filtered.map(b => (
+                  {paginated.map(b => (
                     <tr key={b.id}>
                       <td><code style={{ fontSize:'.8rem' }}>{b.bill_number}</code></td>
                       <td>
@@ -236,6 +245,13 @@ export default function BillingPage() {
                   ))}
                 </tbody>
               </table>
+              <Pagination
+                total={filtered.length}
+                page={page}
+                pageSize={pageSize}
+                onPageChange={setPage}
+                onPageSizeChange={setPageSize}
+              />
             </div>
           )
         )}

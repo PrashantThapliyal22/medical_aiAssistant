@@ -9,12 +9,14 @@ const documentRoutes    = require('./document.routes');
 const subscriptionRoutes = require('./subscription.routes');
 const botRoutes         = require('./bot.routes');
 const superRoutes       = require('./super.routes');
-const miscRoutes        = require('./misc.routes');
+const prescriptionRoutes = require('./prescription.routes');
+const miscRoutes         = require('./misc.routes');
 
 const router = Router();
 
-router.use('/auth',         authRoutes);
-router.use('/patients',     patientRoutes);
+router.use('/auth',          authRoutes);
+router.use('/patients',      patientRoutes);
+router.use('/prescriptions', prescriptionRoutes);
 router.use('/doctors',      doctorRoutes);
 router.use('/appointments', appointmentRoutes);
 router.use('/bills',        billingRoutes);

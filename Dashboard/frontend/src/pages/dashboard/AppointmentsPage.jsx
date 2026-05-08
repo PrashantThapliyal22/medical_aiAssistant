@@ -8,6 +8,8 @@ import { patientApi }            from '../../api/patients';
 import Button                    from '../../components/common/Button';
 import Input                     from '../../components/common/Input';
 import StatusBadge               from '../../components/common/StatusBadge';
+import Pagination                from '../../components/common/Pagination';
+import { SkeletonTable }         from '../../components/common/Skeleton';
 
 const STATUS_OPTIONS = ['scheduled','confirmed','completed','cancelled','no_show'];
 
@@ -258,11 +260,26 @@ function AppointmentModal({ onClose, onCreate, doctors }) {
 export default function AppointmentsPage() {
   const toast = useToast();
   const [dateFilter, setDateFilter] = useState('');
+  const [searchQ,    setSearchQ]    = useState('');
   const { appointments, loading, error, create, updateStatus } = useAppointments(
     dateFilter ? { date: dateFilter } : {}
   );
   const { doctors }  = useDoctors();
   const [showModal, setShowModal] = useState(false);
+  const [page,      setPage]      = useState(1);
+  const [pageSize,  setPageSize]  = useState(20);
+
+  const q = searchQ.trim().toLowerCase();
+  const visible = q
+    ? appointments.filter(a =>
+        a.patient_name?.toLowerCase().includes(q) ||
+        a.patient_phone?.includes(searchQ.trim())
+      )
+    : appointments;
+
+  useEffect(() => { setPage(1); }, [searchQ, dateFilter]);
+
+  const paginated = visible.slice((page - 1) * pageSize, page * pageSize);
 
   const fmt = (iso) => new Date(iso).toLocaleString('en-IN', {
     day: '2-digit', month: 'short', year: 'numeric',
@@ -283,9 +300,21 @@ export default function AppointmentsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Appointments</h1>
-          <p className="page-subtitle">{appointments.length} appointments</p>
+          <p className="page-subtitle">
+            {q || dateFilter
+              ? `${visible.length} of ${appointments.length} appointments`
+              : `${appointments.length} appointments`}
+          </p>
         </div>
-        <div style={{ display:'flex', gap:'.75rem', alignItems:'center' }}>
+        <div style={{ display:'flex', gap:'.75rem', alignItems:'center', flexWrap:'wrap' }}>
+          <input
+            type="text"
+            className="input-field"
+            style={{ padding:'.55rem .9rem', fontSize:'.875rem', minWidth:'180px' }}
+            placeholder="Search patient name or phone…"
+            value={searchQ}
+            onChange={e => setSearchQ(e.target.value)}
+          />
           <input
             type="date"
             className="input-field"
@@ -293,21 +322,21 @@ export default function AppointmentsPage() {
             value={dateFilter}
             onChange={e => setDateFilter(e.target.value)}
           />
-          {dateFilter && (
-            <Button variant="ghost" size="sm" onClick={() => setDateFilter('')}>Clear</Button>
+          {(dateFilter || searchQ) && (
+            <Button variant="ghost" size="sm" onClick={() => { setDateFilter(''); setSearchQ(''); }}>Clear</Button>
           )}
           <Button onClick={() => setShowModal(true)}>+ Book</Button>
         </div>
       </div>
 
       <div className="card">
-        {loading && <div className="loading-state">Loading appointments…</div>}
+        {loading && <SkeletonTable rows={8} cols={7} />}
         {error   && <div className="auth-error">{error}</div>}
         {!loading && !error && (
-          appointments.length === 0 ? (
+          visible.length === 0 ? (
             <div className="empty-state">
-              <h3>No appointments{dateFilter ? ' on this date' : ' yet'}</h3>
-              <p>Click "+ Book" to schedule one.</p>
+              <h3>{searchQ ? 'No matches found' : dateFilter ? 'No appointments on this date' : 'No appointments yet'}</h3>
+              <p>{searchQ ? 'Try a different name or phone number.' : 'Click "+ Book" to schedule one.'}</p>
             </div>
           ) : (
             <div className="table-wrap">
@@ -324,7 +353,7 @@ export default function AppointmentsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {appointments.map(a => (
+                  {paginated.map(a => (
                     <tr key={a.id}>
                       <td style={{ whiteSpace:'nowrap' }}>{fmt(a.scheduled_at)}</td>
                       <td>
@@ -334,6 +363,11 @@ export default function AppointmentsPage() {
                         >
                           {a.patient_name}
                         </Link>
+                        {a.patient_phone && (
+                          <span style={{ display:'block', fontSize:'.75rem', color:'#94a3b8' }}>
+                            {a.patient_phone}
+                          </span>
+                        )}
                       </td>
                       <td>{a.doctor_name}</td>
                       <td>{a.duration_mins} min</td>
@@ -355,6 +389,13 @@ export default function AppointmentsPage() {
                   ))}
                 </tbody>
               </table>
+              <Pagination
+                total={visible.length}
+                page={page}
+                pageSize={pageSize}
+                onPageChange={setPage}
+                onPageSizeChange={setPageSize}
+              />
             </div>
           )
         )}

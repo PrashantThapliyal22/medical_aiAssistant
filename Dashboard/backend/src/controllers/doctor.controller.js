@@ -5,13 +5,11 @@ const subSvc       = require('../services/subscription.service');
 
 async function list(req, res) {
   const { rows } = await query(
-    `SELECT d.id, d.name, d.specialization, d.phone, d.email,
-            d.available_days, d.is_active, d.created_at,
-            u.id AS user_id
-     FROM doctors d
-     LEFT JOIN users u ON u.email = d.email AND u.clinic_id = $1 AND u.role = 'doctor'
-     WHERE d.clinic_id = $1
-     ORDER BY d.name ASC`,
+    `SELECT id, name, specialization, phone, email,
+            available_days, is_active, created_at, user_id
+     FROM doctors
+     WHERE clinic_id = $1
+     ORDER BY name ASC`,
     [req.user.clinicId]
   );
   res.json({ doctors: rows });
@@ -65,14 +63,21 @@ async function create(req, res) {
   // Optionally create a login account for this doctor
   let userAccount = null;
   if (createAccount) {
+    const newUserId = uuid();
     const hash = await bcrypt.hash(password, 12);
     const { rows: userRows } = await query(
       `INSERT INTO users (id, clinic_id, name, email, password_hash, role)
        VALUES ($1, $2, $3, $4, $5, 'doctor')
        RETURNING id, name, email, role, created_at`,
-      [uuid(), req.user.clinicId, name, email, hash]
+      [newUserId, req.user.clinicId, name, email, hash]
     );
     userAccount = userRows[0];
+    // Link the user account to the doctor profile
+    await query(
+      `UPDATE doctors SET user_id = $1 WHERE id = $2`,
+      [newUserId, doctorId]
+    );
+    doctor.user_id = newUserId;
   }
 
   res.status(201).json({ doctor, userAccount });

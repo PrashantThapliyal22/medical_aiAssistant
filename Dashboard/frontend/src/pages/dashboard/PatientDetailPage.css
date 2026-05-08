@@ -35,12 +35,19 @@
   color: #0f172a;
   margin-bottom: .35rem;
 }
+.pd-header__info { flex: 1; min-width: 0; }
 .pd-header__meta {
   display: flex;
   flex-wrap: wrap;
   gap: .35rem 1rem;
   font-size: .825rem;
   color: #64748b;
+}
+.pd-header__actions {
+  display: flex;
+  gap: .5rem;
+  flex-shrink: 0;
+  align-items: flex-start;
 }
 
 /* ── KPI stats row ────────────────────────────────────────────────────────── */
@@ -206,5 +213,121 @@
 /* ── Responsive ───────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .pd-header { flex-direction: column; align-items: flex-start; }
+  .pd-header__actions { margin-top: .5rem; }
   .pd-stats  { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ── Visit History Timeline ───────────────────────────────────────────────── */
+.visit-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: .5rem 0;
+  position: relative;
+}
+.visit-timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px; top: 0; bottom: 0;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.visit-item {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+.visit-item__dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid #6366f1;
+  flex-shrink: 0;
+  margin-top: 2px;
+  z-index: 1;
+}
+.visit-item__card {
+  flex: 1;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: .875rem 1rem;
+}
+.visit-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .35rem;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.visit-item__date   { font-size: .8rem; color: #64748b; }
+.visit-item__doctor { font-size: .9rem; font-weight: 600; color: #1e293b; margin-bottom: .25rem; }
+.visit-item__reason { font-size: .8rem; color: #64748b; margin-bottom: .5rem; }
+
+.visit-item__notes  { display: flex; align-items: flex-start; gap: .75rem; flex-wrap: wrap; margin-top: .5rem; }
+.visit-notes-text   { font-size: .825rem; color: #334155; white-space: pre-wrap; flex: 1; }
+.visit-notes-empty  { font-size: .8rem; color: #cbd5e1; font-style: italic; }
+.visit-notes-edit-btn {
+  font-size: .78rem; color: #6366f1; background: none;
+  border: none; cursor: pointer; padding: 0; text-decoration: underline; white-space: nowrap;
+}
+
+.visit-item__notes-edit { margin-top: .5rem; }
+.visit-notes-input {
+  width: 100%;
+  border: 1.5px solid #c7d2fe;
+  border-radius: 6px;
+  padding: .5rem .75rem;
+  font-size: .825rem;
+  resize: vertical;
+  font-family: inherit;
+  outline: none;
+}
+.visit-notes-input:focus { border-color: #6366f1; }
+.visit-notes-actions { display: flex; gap: .5rem; margin-top: .5rem; }
+
+/* ── Shared row-action buttons (also used in PatientsPage) ───────────────────── */
+.row-action-btn {
+  font-size: .75rem; font-weight: 500;
+  padding: .25rem .6rem; border-radius: 6px; cursor: pointer;
+  border: 1px solid #e2e8f0; background: #fff; color: #374151;
+  transition: background .15s, border-color .15s;
+}
+.row-action-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+.row-action-btn--danger { color: #dc2626; border-color: #fecaca; }
+.row-action-btn--danger:hover { background: #fef2f2; border-color: #fca5a5; }
+
+/* ── Prescriptions ───────────────────────────────────────────────────────────── */
+.rx-list { display: flex; flex-direction: column; gap: 1rem; }
+
+.rx-card { padding: 1rem 1.25rem !important; }
+.rx-card__header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: .5rem; gap: .5rem;
+}
+.rx-card__doctor   { font-weight: 600; color: #1e293b; font-size: .9rem; }
+.rx-card__diagnosis { font-size: .875rem; color: #374151; margin: .35rem 0; }
+.rx-card__notes    { font-size: .825rem; color: #64748b; margin: .35rem 0; white-space: pre-wrap; }
+
+.rx-table { width: 100%; border-collapse: collapse; margin-top: .75rem; font-size: .8rem; }
+.rx-table th { text-align: left; padding: .35rem .5rem; color: #64748b; font-weight: 500;
+               border-bottom: 1px solid #e2e8f0; }
+.rx-table td { padding: .35rem .5rem; border-bottom: 1px solid #f1f5f9; color: #334155; }
+.rx-table tr:last-child td { border-bottom: none; }
+
+.rx-form { padding: 1.25rem !important; margin-bottom: 1.25rem; }
+.rx-form__title { font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 1rem; }
+.rx-form__row   { display: flex; gap: 1rem; }
+
+.rx-item-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: .5rem;
+  margin-bottom: .5rem;
+  align-items: center;
+}
+.rx-item__drug  { }
+.rx-item__small { }

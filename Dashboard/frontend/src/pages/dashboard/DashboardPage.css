@@ -59,3 +59,46 @@
 .mini-table__name   { display: block; font-weight: 600; color: #0f172a; }
 .mini-table__sub    { display: block; font-size: .72rem; color: #94a3b8; }
 .mini-table__metric { text-align: right; font-weight: 700; color: #4f46e5; white-space: nowrap; }
+
+/* ── Doctor daily schedule ────────────────────────────────────────────────── */
+.doctor-schedule-list { display: flex; flex-direction: column; gap: .5rem; padding-top: .5rem; }
+
+.doctor-schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  transition: border-color .15s;
+}
+.doctor-schedule-item:hover { border-color: #c7d2fe; }
+.doctor-schedule-item--completed { opacity: .6; }
+.doctor-schedule-item--cancelled { opacity: .45; text-decoration: line-through; }
+
+.doctor-schedule-item__time {
+  font-size: .9rem; font-weight: 700; color: #4f46e5;
+  min-width: 56px; text-align: center;
+}
+.doctor-schedule-item__info { flex: 1; }
+.doctor-schedule-item__name {
+  font-weight: 600; color: #1e293b; font-size: .9rem;
+  text-decoration: none;
+}
+.doctor-schedule-item__name:hover { text-decoration: underline; color: #4f46e5; }
+.doctor-schedule-item__right {
+  display: flex; flex-direction: column; align-items: flex-end; gap: .25rem;
+}
+
+/* ── Reminder settings ────────────────────────────────────────────────────── */
+.reminder-toggle { margin-bottom: 1rem; }
+.reminder-toggle__label {
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .9rem; font-weight: 500; cursor: pointer;
+}
+.reminder-toggle__label input[type="checkbox"] {
+  width: 16px; height: 16px; accent-color: #6366f1; cursor: pointer;
+}
+.reminder-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+@media (max-width: 600px) { .reminder-fields { grid-template-columns: 1fr; } }
