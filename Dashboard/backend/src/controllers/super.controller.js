@@ -1,6 +1,7 @@
 const bcrypt       = require('bcryptjs');
 const { v4: uuid } = require('uuid');
 const { query }    = require('../config/database');
+const { sign }     = require('../config/jwt');
 
 // On boot: make clinic_id nullable (superadmin has no clinic) and promote aman@clinic.com
 async function ensureSuperAdminSchema() {
@@ -158,4 +159,38 @@ async function deleteClinic(req, res) {
   res.json({ message: 'Clinic and all associated data permanently deleted' });
 }
 
-module.exports = { listClinics, getClinic, createClinic, updateClinic, revokeSubscription, restoreSubscription, deleteClinic };
+async function impersonateClinic(req, res) {
+  const { id } = req.params;
+
+  const { rows: clinicRows } = await query(`SELECT id, name FROM clinics WHERE id = $1`, [id]);
+  if (!clinicRows[0]) return res.status(404).json({ error: 'Clinic not found' });
+  const clinic = clinicRows[0];
+
+  const { rows: userRows } = await query(
+    `SELECT id, name, email, role, avatar_url FROM users
+     WHERE clinic_id = $1 AND role = 'admin'
+     ORDER BY created_at LIMIT 1`,
+    [id]
+  );
+  if (!userRows[0]) return res.status(404).json({ error: 'No admin user found for this clinic' });
+  const u = userRows[0];
+
+  const token = sign({
+    userId: u.id,
+    clinicId: id,
+    role: 'admin',
+    impersonatedBy: req.user.userId,
+  });
+
+  res.json({
+    token,
+    user: { id: u.id, name: u.name, email: u.email, role: u.role, avatar_url: u.avatar_url || null },
+    clinic: { id: clinic.id, name: clinic.name },
+  });
+}
+
+module.exports = {
+  listClinics, getClinic, createClinic, updateClinic,
+  revokeSubscription, restoreSubscription, deleteClinic,
+  impersonateClinic,
+};

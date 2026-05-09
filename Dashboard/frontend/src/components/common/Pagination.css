@@ -4,70 +4,76 @@
   gap: .75rem;
   flex-wrap: wrap;
   padding: 1rem 0 .25rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--border-sub);
   margin-top: .5rem;
 }
 
 .pagination__info {
   font-size: .8rem;
-  color: #64748b;
+  color: var(--text-5);
   margin-right: auto;
+  font-weight: 500;
 }
 
 .pagination__controls {
   display: flex;
   align-items: center;
-  gap: .25rem;
+  gap: .3rem;
 }
 
 .pagination__btn {
   min-width: 32px;
   height: 32px;
   padding: 0 .5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  background: #fff;
-  color: #374151;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-card);
+  color: var(--text-3);
   font-size: .825rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: background .15s, border-color .15s, color .15s;
   display: grid;
   place-items: center;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 .pagination__btn:hover:not(:disabled) {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: var(--bg-subtle);
+  border-color: var(--text-muted);
 }
 .pagination__btn--active {
-  background: #4f46e5;
-  border-color: #4f46e5;
+  background: var(--primary);
+  border-color: var(--primary);
   color: #fff;
+  box-shadow: 0 2px 8px var(--primary-ring);
 }
 .pagination__btn--active:hover {
-  background: #4338ca;
-  border-color: #4338ca;
+  background: var(--primary-h);
+  border-color: var(--primary-h);
 }
 .pagination__btn:disabled {
-  opacity: .4;
+  opacity: .35;
   cursor: default;
 }
 
 .pagination__ellipsis {
   font-size: .825rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   padding: 0 .2rem;
   line-height: 32px;
 }
 
 .pagination__size {
   height: 32px;
-  padding: 0 .5rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  padding: 0 .6rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm, 6px);
   font-size: .8rem;
-  color: #374151;
-  background: #fff;
+  font-weight: 600;
+  color: var(--text-3);
+  background: var(--bg-card);
   cursor: pointer;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  outline: none;
 }
-.pagination__size:focus { outline: 2px solid #4f46e5; outline-offset: 1px; }
+.pagination__size:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--primary-ring); }

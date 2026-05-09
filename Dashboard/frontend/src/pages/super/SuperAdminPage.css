@@ -1,17 +1,20 @@
 /* ── Layout ──────────────────────────────────────────────────── */
 .super-page {
   min-height: 100vh;
-  background: #f1f5f9;
+  background: #0c1220;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 /* ── Header ──────────────────────────────────────────────────── */
 .super-header {
-  background: #1e293b;
+  background: #0b1120;
   padding: 1.25rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
 }
 
 .super-header__brand {
@@ -23,7 +26,7 @@
 .super-header__logo {
   width: 44px;
   height: 44px;
-  background: #4f46e5;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -32,19 +35,22 @@
   font-weight: 800;
   color: #fff;
   flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(79,70,229,.4);
 }
 
 .super-header h1 {
   margin: 0;
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 800;
   color: #fff;
+  letter-spacing: -.02em;
 }
 
 .super-header p {
   margin: .2rem 0 0;
   font-size: .8rem;
-  color: #94a3b8;
+  color: rgba(255,255,255,.4);
+  font-weight: 500;
 }
 
 .super-badge {
@@ -52,10 +58,10 @@
   color: #78350f;
   font-size: .6rem;
   font-weight: 800;
-  padding: .15rem .45rem;
+  padding: .15rem .5rem;
   border-radius: 999px;
   text-transform: uppercase;
-  letter-spacing: .06em;
+  letter-spacing: .07em;
   vertical-align: middle;
   margin-left: .35rem;
 }
@@ -68,16 +74,18 @@
 
 .super-logout {
   background: transparent;
-  border: 1px solid #475569;
-  color: #94a3b8;
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.5);
   padding: .5rem 1rem;
   border-radius: 8px;
   cursor: pointer;
   font-size: .85rem;
+  font-weight: 600;
   transition: all .15s;
   white-space: nowrap;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
-.super-logout:hover { background: #334155; color: #fff; }
+.super-logout:hover { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.25); }
 
 /* ── Stats Row ───────────────────────────────────────────────── */
 .super-stats-row {
@@ -88,26 +96,30 @@
 }
 
 .super-stat-card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background: #141e30;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
   padding: 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: .3rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
 }
-.super-stat-card--green .super-stat-card__num { color: #16a34a; }
+.super-stat-card--green .super-stat-card__num { color: #4ade80; }
 
 .super-stat-card__num {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #1e293b;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #f1f5f9;
   line-height: 1;
+  font-family: 'Fraunces', Georgia, serif;
 }
 .super-stat-card__label {
-  font-size: .8rem;
-  color: #64748b;
-  font-weight: 500;
+  font-size: .78rem;
+  color: rgba(255,255,255,.4);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
 }
 
 /* ── Content ─────────────────────────────────────────────────── */
@@ -116,13 +128,15 @@
 }
 
 .super-content .card {
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
+  background: #141e30;
+  border-color: rgba(255,255,255,.08);
 }
 
 .super-card-header {
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid rgba(255,255,255,.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -130,23 +144,39 @@
 .super-card-header h2 {
   margin: 0;
   font-size: 1rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 800;
+  color: #f1f5f9;
+  letter-spacing: -.02em;
 }
 .super-hint {
   font-size: .78rem;
-  color: #94a3b8;
+  color: rgba(255,255,255,.35);
+  font-weight: 500;
 }
 
 /* ── Table Rows ──────────────────────────────────────────────── */
+.super-clinic-name {
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.super-content table { color: #cbd5e1; }
+.super-content thead th {
+  background: rgba(255,255,255,.04);
+  color: rgba(255,255,255,.4);
+  border-bottom-color: rgba(255,255,255,.08);
+}
+.super-content tbody td { border-bottom-color: rgba(255,255,255,.05); color: #cbd5e1; }
+.super-content tbody tr:hover td { background: rgba(255,255,255,.04); }
+
 .super-clinic-row {
   cursor: pointer;
   transition: background .1s;
 }
-.super-clinic-row:hover { background: #f8fafc; }
-.super-clinic-row--expanded > td { background: #f0f4ff; }
+.super-clinic-row:hover { background: rgba(255,255,255,.04); }
+.super-clinic-row--expanded > td { background: rgba(99,102,241,.08); }
 
-.super-date-cell { font-size: .78rem; color: #94a3b8; }
+.super-date-cell { font-size: .78rem; color: rgba(255,255,255,.35); font-weight: 500; }
 
 .super-actions {
   display: flex;
@@ -155,25 +185,25 @@
 
 /* ── Badges ──────────────────────────────────────────────────── */
 .super-plan-badge {
-  font-size: .75rem;
-  font-weight: 600;
-  background: #ede9fe;
-  color: #5b21b6;
-  padding: .2rem .55rem;
+  font-size: .72rem;
+  font-weight: 700;
+  background: rgba(139,92,246,.2);
+  color: #c4b5fd;
+  padding: .22rem .6rem;
   border-radius: 999px;
   text-transform: capitalize;
 }
 
 .super-status-badge {
-  font-size: .75rem;
-  font-weight: 600;
-  padding: .2rem .55rem;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .22rem .6rem;
   border-radius: 999px;
 }
-.super-status-badge--active    { background: #dcfce7; color: #15803d; }
-.super-status-badge--cancelled { background: #fee2e2; color: #b91c1c; }
-.super-status-badge--past_due  { background: #fef3c7; color: #b45309; }
-.super-status-badge--none      { background: #f1f5f9; color: #94a3b8; }
+.super-status-badge--active    { background: rgba(74,222,128,.15); color: #4ade80; }
+.super-status-badge--cancelled { background: rgba(248,113,113,.15); color: #f87171; }
+.super-status-badge--past_due  { background: rgba(251,191,36,.15); color: #fbbf24; }
+.super-status-badge--none      { background: rgba(255,255,255,.07); color: rgba(255,255,255,.4); }
 
 /* ── Detail Expansion ────────────────────────────────────────── */
 .super-detail-row > td {
@@ -183,16 +213,17 @@
 
 .super-detail-loading {
   text-align: center;
-  color: #94a3b8;
+  color: rgba(255,255,255,.35);
   font-size: .875rem;
   padding: 1rem !important;
-  background: #f8fafc;
+  background: rgba(255,255,255,.02);
+  font-weight: 500;
 }
 
 .super-detail-panel {
   padding: 1.25rem 1.5rem;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: rgba(99,102,241,.06);
+  border-top: 1px solid rgba(255,255,255,.07);
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 1.5rem;
@@ -201,11 +232,11 @@
 
 .super-detail-section h4 {
   margin: 0 0 .6rem;
-  font-size: .75rem;
-  font-weight: 700;
-  color: #475569;
+  font-size: .7rem;
+  font-weight: 800;
+  color: rgba(255,255,255,.4);
   text-transform: uppercase;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
 }
 
 .super-users-list {
@@ -216,32 +247,33 @@
 
 .super-empty-hint {
   font-size: .8rem;
-  color: #94a3b8;
+  color: rgba(255,255,255,.3);
+  font-weight: 500;
 }
 
 .super-user-chip {
   display: flex;
   align-items: center;
   gap: .5rem;
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
   border-radius: 8px;
   padding: .4rem .75rem;
   font-size: .8rem;
 }
-.super-user-chip strong { color: #1e293b; }
-.super-user-chip > span:nth-child(2) { color: #64748b; }
+.super-user-chip strong { color: #f1f5f9; font-weight: 700; }
+.super-user-chip > span:nth-child(2) { color: rgba(255,255,255,.45); }
 
 .super-role-badge {
-  font-size: .7rem;
-  font-weight: 700;
-  padding: .1rem .4rem;
+  font-size: .68rem;
+  font-weight: 800;
+  padding: .12rem .45rem;
   border-radius: 999px;
   text-transform: capitalize;
 }
-.super-role-badge--admin  { background: #dbeafe; color: #1e40af; }
-.super-role-badge--doctor { background: #d1fae5; color: #065f46; }
-.super-role-badge--staff  { background: #fef9c3; color: #713f12; }
+.super-role-badge--admin  { background: rgba(99,102,241,.25); color: #a5b4fc; }
+.super-role-badge--doctor { background: rgba(74,222,128,.15); color: #4ade80; }
+.super-role-badge--staff  { background: rgba(251,191,36,.15); color: #fbbf24; }
 
 .super-detail-stats {
   display: flex;
@@ -253,23 +285,26 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
   border-radius: 10px;
-  padding: .85rem 1.1rem;
+  padding: .875rem 1.1rem;
   min-width: 80px;
 }
 .super-mini-stat span {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #1e293b;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #f1f5f9;
   line-height: 1;
+  font-family: 'Fraunces', Georgia, serif;
 }
 .super-mini-stat label {
   font-size: .7rem;
-  color: #94a3b8;
-  font-weight: 500;
-  margin-top: .3rem;
+  color: rgba(255,255,255,.35);
+  font-weight: 600;
+  margin-top: .35rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
 }
 
 /* ── Responsive ──────────────────────────────────────────────── */

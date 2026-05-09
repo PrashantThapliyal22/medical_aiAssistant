@@ -1,27 +1,29 @@
 .confirm-modal {
   max-width: 400px;
   text-align: center;
-  padding: 2rem 2rem 1.5rem;
+  padding: 2.25rem 2rem 1.75rem;
 }
 
 .confirm-modal__icon {
-  font-size: 2.25rem;
-  margin-bottom: .75rem;
+  font-size: 2.5rem;
+  margin-bottom: .875rem;
   line-height: 1;
 }
 
 .confirm-modal__title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-1);
   margin-bottom: .5rem;
+  letter-spacing: -.02em;
 }
 
 .confirm-modal__message {
   font-size: .875rem;
-  color: #64748b;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
+  color: var(--text-5);
+  margin-bottom: 1.75rem;
+  line-height: 1.65;
+  font-weight: 500;
 }
 
 .confirm-modal__actions {

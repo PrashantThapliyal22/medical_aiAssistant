@@ -1,16 +1,51 @@
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.25rem;
 }
-.stat-card { display: flex; align-items: center; gap: 1rem; }
-.stat-card__icon {
-  width: 48px; height: 48px; border-radius: 12px;
-  display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0;
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  border-left: 3px solid transparent;
 }
-.stat-card__value  { font-size: 1.6rem; font-weight: 800; color: #0f172a; line-height: 1; }
-.stat-card__label  { font-size: .78rem; color: #64748b; margin-top: .25rem; }
-.stat-card__sub    { font-size: .72rem; color: #94a3b8; margin-top: .15rem; }
+.stat-card--patients { border-left-color: #6366f1; }
+.stat-card--appointments { border-left-color: #10b981; }
+.stat-card--doctors { border-left-color: #f59e0b; }
+.stat-card--revenue { border-left-color: #0ea5e9; }
+.stat-card--billing { border-left-color: #8b5cf6; }
+
+.stat-card__icon {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+.stat-card__value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--text-1);
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.stat-card__label {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--text-5);
+  margin-top: .3rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.stat-card__sub {
+  font-size: .72rem;
+  color: var(--text-muted);
+  margin-top: .15rem;
+  font-weight: 500;
+}
 
 /* 2-col grid below stats */
 .dashboard-grid {
@@ -21,8 +56,21 @@
 }
 @media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } }
 
-.card-title { font-size: .95rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; }
-.chart-empty { color: #94a3b8; font-size: .875rem; padding: 1.5rem 0; text-align: center; }
+.card-title {
+  font-size: .7rem;
+  font-weight: 800;
+  color: var(--text-5);
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.chart-empty {
+  color: var(--text-muted);
+  font-size: .875rem;
+  padding: 1.5rem 0;
+  text-align: center;
+  font-weight: 500;
+}
 
 /* Mini bar chart */
 .mini-bar {
@@ -33,32 +81,58 @@
   padding-top: 1.5rem;
 }
 .mini-bar__col { display: flex; flex-direction: column; align-items: center; gap: .35rem; flex: 1; }
-.mini-bar__val { font-size: .65rem; color: #64748b; font-weight: 600; }
+.mini-bar__val { font-size: .65rem; color: var(--text-5); font-weight: 700; }
 .mini-bar__track {
-  width: 100%; background: #f1f5f9; border-radius: 4px 4px 0 0;
-  height: 80px; display: flex; align-items: flex-end;
+  width: 100%;
+  background: var(--bg-subtle);
+  border-radius: 4px 4px 0 0;
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
 }
 .mini-bar__fill {
-  width: 100%; background: #4f46e5; border-radius: 4px 4px 0 0;
-  transition: height .4s ease; min-height: 4px;
+  width: 100%;
+  background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+  border-radius: 4px 4px 0 0;
+  transition: height .4s ease;
+  min-height: 4px;
 }
-.mini-bar__label { font-size: .65rem; color: #94a3b8; }
+.mini-bar__label { font-size: .65rem; color: var(--text-muted); font-weight: 600; }
 
 /* Status breakdown */
-.status-breakdown { display: flex; flex-direction: column; gap: .75rem; }
+.status-breakdown { display: flex; flex-direction: column; gap: .875rem; }
 .breakdown-row { display: flex; align-items: center; gap: .75rem; }
-.breakdown-bar-wrap { flex: 1; background: #f1f5f9; border-radius: 999px; height: 6px; overflow: hidden; }
-.breakdown-bar { height: 100%; background: #4f46e5; border-radius: 999px; transition: width .4s; min-width: 4px; }
-.breakdown-count { font-size: .8rem; font-weight: 700; color: #0f172a; min-width: 24px; text-align: right; }
+.breakdown-bar-wrap {
+  flex: 1;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  height: 5px;
+  overflow: hidden;
+}
+.breakdown-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1 0%, #818cf8 100%);
+  border-radius: 999px;
+  transition: width .5s ease;
+  min-width: 4px;
+}
+.breakdown-count {
+  font-size: .8rem;
+  font-weight: 800;
+  color: var(--text-1);
+  min-width: 24px;
+  text-align: right;
+  font-family: 'Fraunces', Georgia, serif;
+}
 
 /* Mini table */
 .mini-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-.mini-table tr + tr td { border-top: 1px solid #f1f5f9; }
-.mini-table td { padding: .6rem 0; vertical-align: middle; }
-.mini-table__rank   { color: #94a3b8; width: 28px; font-size: .8rem; }
-.mini-table__name   { display: block; font-weight: 600; color: #0f172a; }
-.mini-table__sub    { display: block; font-size: .72rem; color: #94a3b8; }
-.mini-table__metric { text-align: right; font-weight: 700; color: #4f46e5; white-space: nowrap; }
+.mini-table tr + tr td { border-top: 1px solid var(--border-sub); }
+.mini-table td { padding: .65rem 0; vertical-align: middle; }
+.mini-table__rank   { color: var(--text-muted); width: 28px; font-size: .8rem; font-weight: 700; }
+.mini-table__name   { display: block; font-weight: 700; color: var(--text-2); font-size: .875rem; }
+.mini-table__sub    { display: block; font-size: .72rem; color: var(--text-muted); font-weight: 500; margin-top: .1rem; }
+.mini-table__metric { text-align: right; font-weight: 800; color: var(--primary); white-space: nowrap; font-family: 'Fraunces', Georgia, serif; }
 
 /* ── Doctor daily schedule ────────────────────────────────────────────────── */
 .doctor-schedule-list { display: flex; flex-direction: column; gap: .5rem; padding-top: .5rem; }
@@ -68,27 +142,39 @@
   align-items: center;
   gap: 1rem;
   padding: .75rem 1rem;
-  border-radius: 8px;
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
-  transition: border-color .15s;
+  border-radius: var(--radius-md, 10px);
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  transition: border-color .15s, box-shadow .15s;
 }
-.doctor-schedule-item:hover { border-color: #c7d2fe; }
+.doctor-schedule-item:hover {
+  border-color: #c7d2fe;
+  box-shadow: var(--shadow-xs);
+}
 .doctor-schedule-item--completed { opacity: .6; }
 .doctor-schedule-item--cancelled { opacity: .45; text-decoration: line-through; }
 
 .doctor-schedule-item__time {
-  font-size: .9rem; font-weight: 700; color: #4f46e5;
-  min-width: 56px; text-align: center;
+  font-size: .875rem;
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 56px;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
 }
 .doctor-schedule-item__info { flex: 1; }
 .doctor-schedule-item__name {
-  font-weight: 600; color: #1e293b; font-size: .9rem;
+  font-weight: 700;
+  color: var(--text-2);
+  font-size: .875rem;
   text-decoration: none;
 }
-.doctor-schedule-item__name:hover { text-decoration: underline; color: #4f46e5; }
+.doctor-schedule-item__name:hover { text-decoration: underline; color: var(--primary); }
 .doctor-schedule-item__right {
-  display: flex; flex-direction: column; align-items: flex-end; gap: .25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .25rem;
 }
 
 /* Action buttons on each schedule row */
@@ -101,29 +187,28 @@
 
 .ds-action-btn {
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm, 6px);
   cursor: pointer;
   font-size: .72rem;
   font-weight: 700;
-  padding: .3rem .55rem;
+  padding: .32rem .6rem;
   line-height: 1;
   transition: opacity .15s, transform .1s;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
-.ds-action-btn:hover { opacity: .85; transform: scale(1.05); }
+.ds-action-btn:hover { opacity: .82; transform: scale(1.05); }
 
-.ds-action-btn--done   { background: #dcfce7; color: #15803d; }
-.ds-action-btn--noshow { background: #fee2e2; color: #b91c1c; }
-.ds-action-btn--rx     { background: #ede9fe; color: #6d28d9; letter-spacing: .02em; }
-.ds-action-btn--bill   { background: #fef9c3; color: #854d0e; font-size: .85rem; }
+.ds-action-btn--done   { background: #d1fae5; color: #065f46; }
+.ds-action-btn--noshow { background: #fee2e2; color: #991b1b; }
+.ds-action-btn--rx     { background: #ede9fe; color: #5b21b6; letter-spacing: .02em; }
+.ds-action-btn--bill   { background: #fef9c3; color: #713f12; font-size: .85rem; }
 
 /* ── Prescription modal ──────────────────────────────────────────────────── */
-
-/* Each drug is a card with two 2-col rows — fits comfortably in 560px modal */
 .rx-drug-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: .65rem .75rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 10px);
+  padding: .7rem .85rem;
   margin-bottom: .5rem;
 }
 .rx-drug-card__row {
@@ -134,7 +219,6 @@
 }
 .rx-drug-card__row:last-of-type { margin-bottom: 0; }
 
-/* Compact inputs inside modals */
 .rx-drug-card .input-field,
 .bill-item-row .input-field {
   padding: .5rem .7rem;
@@ -149,44 +233,45 @@
   cursor: pointer;
   line-height: 1;
   transition: color .15s;
+  color: var(--border);
+  font-size: .875rem;
+  padding: .25rem;
+  font-family: inherit;
 }
-.rx-remove-btn { color: #cbd5e1; font-size: .875rem; padding: .25rem; }
-.rx-remove-btn:hover { color: #dc2626; }
+.rx-remove-btn:hover { color: var(--danger, #ef4444); }
 
-/* "Remove" text variant used in drug card */
 .rx-remove-btn--card {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: .75rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: .35rem 0 0;
   display: block;
 }
-.rx-remove-btn--card:hover { color: #dc2626; }
+.rx-remove-btn--card:hover { color: var(--danger, #ef4444); }
 
 .rx-add-btn {
   background: none;
   border: none;
-  color: #4f46e5;
+  color: var(--primary);
   cursor: pointer;
-  font-size: .8rem;
-  font-weight: 600;
+  font-size: .82rem;
+  font-weight: 700;
   padding: .3rem 0;
+  font-family: inherit;
 }
 .rx-add-btn:hover { text-decoration: underline; }
 
 /* ── Bill modal ──────────────────────────────────────────────────────────── */
-
-/* 3-col grid: description fills remaining, qty and price fixed */
 .bill-item-header {
   display: grid;
   grid-template-columns: 1fr 60px 100px 28px;
   gap: .5rem;
   padding: 0 0 .3rem;
-  font-size: .72rem;
-  font-weight: 600;
-  color: #94a3b8;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: .06em;
 }
 
 .bill-item-row {
@@ -198,26 +283,28 @@
 }
 
 .bill-summary {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border);
   padding-top: .875rem;
   margin-top: .25rem;
   display: flex;
   flex-direction: column;
-  gap: .3rem;
+  gap: .35rem;
 }
 .bill-summary__row {
   display: flex;
   justify-content: space-between;
   font-size: .875rem;
-  color: #64748b;
+  color: var(--text-5);
+  font-weight: 500;
 }
 .bill-summary__row--total {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #0f172a;
-  border-top: 1px solid #e2e8f0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-1);
+  border-top: 1px solid var(--border);
   padding-top: .5rem;
   margin-top: .15rem;
+  font-family: 'Fraunces', Georgia, serif;
 }
 
 @media (max-width: 600px) {
@@ -231,11 +318,24 @@
 /* ── Reminder settings ────────────────────────────────────────────────────── */
 .reminder-toggle { margin-bottom: 1rem; }
 .reminder-toggle__label {
-  display: flex; align-items: center; gap: .6rem;
-  font-size: .9rem; font-weight: 500; cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-2);
 }
 .reminder-toggle__label input[type="checkbox"] {
-  width: 16px; height: 16px; accent-color: #6366f1; cursor: pointer;
+  width: 16px;
+  height: 16px;
+  accent-color: #6366f1;
+  cursor: pointer;
 }
-.reminder-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+.reminder-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
 @media (max-width: 600px) { .reminder-fields { grid-template-columns: 1fr; } }

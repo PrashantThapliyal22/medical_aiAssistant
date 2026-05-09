@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth }  from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { superApi } from '../../api/super';
@@ -114,7 +115,7 @@ function ClinicDetail({ clinicId }) {
 }
 
 /* ── Clinic Row ───────────────────────────────────────────────── */
-function ClinicRow({ clinic, expanded, onExpand, onRevoke, onRestore, onDelete }) {
+function ClinicRow({ clinic, expanded, onExpand, onRevoke, onRestore, onDelete, onImpersonate }) {
   const subStatus = clinic.sub_status || 'none';
   const isActive  = subStatus === 'active';
 
@@ -124,7 +125,9 @@ function ClinicRow({ clinic, expanded, onExpand, onRevoke, onRestore, onDelete }
         className={`super-clinic-row ${expanded ? 'super-clinic-row--expanded' : ''}`}
         onClick={onExpand}
       >
-        <td><strong>{clinic.name}</strong></td>
+        <td>
+          <span className="super-clinic-name">{clinic.name}</span>
+        </td>
         <td>
           <span className="super-plan-badge">{clinic.plan || 'none'}</span>
         </td>
@@ -138,6 +141,9 @@ function ClinicRow({ clinic, expanded, onExpand, onRevoke, onRestore, onDelete }
         <td className="super-date-cell">{new Date(clinic.created_at).toLocaleDateString()}</td>
         <td onClick={e => e.stopPropagation()}>
           <div className="super-actions">
+            <Button size="sm" variant="ghost" onClick={() => onImpersonate(clinic)} title="Open this clinic's dashboard">
+              ↗ Open
+            </Button>
             {isActive
               ? <Button size="sm" variant="secondary" onClick={() => onRevoke(clinic)}>Revoke</Button>
               : <Button size="sm"                     onClick={() => onRestore(clinic)}>Restore</Button>
@@ -153,8 +159,9 @@ function ClinicRow({ clinic, expanded, onExpand, onRevoke, onRestore, onDelete }
 
 /* ── SuperAdmin Page ──────────────────────────────────────────── */
 export default function SuperAdminPage() {
-  const { user, logout } = useAuth();
-  const toast = useToast();
+  const { user, logout, loginWithToken } = useAuth();
+  const toast    = useToast();
+  const navigate = useNavigate();
 
   const [clinics,    setClinics]    = useState([]);
   const [loading,    setLoading]    = useState(true);
@@ -226,6 +233,18 @@ export default function SuperAdminPage() {
   };
 
   const toggleExpand = (id) => setExpandedId(prev => prev === id ? null : id);
+
+  const handleImpersonate = async (clinic) => {
+    try {
+      const { token, user: clinicUser } = await superApi.impersonate(clinic.id);
+      sessionStorage.setItem('superadmin_token',  localStorage.getItem('token'));
+      sessionStorage.setItem('superadmin_clinic', clinic.name);
+      loginWithToken(token, clinicUser);
+      navigate('/dashboard');
+    } catch (err) {
+      toast.showToast(err.message || 'Could not open clinic dashboard', 'error');
+    }
+  };
 
   const totalUsers    = clinics.reduce((s, c) => s + Number(c.user_count    || 0), 0);
   const totalPatients = clinics.reduce((s, c) => s + Number(c.patient_count || 0), 0);
@@ -309,6 +328,7 @@ export default function SuperAdminPage() {
                       onRevoke={handleRevoke}
                       onRestore={handleRestore}
                       onDelete={handleDelete}
+                      onImpersonate={handleImpersonate}
                     />
                   ))}
                 </tbody>

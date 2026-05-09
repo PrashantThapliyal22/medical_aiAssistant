@@ -8,4 +8,5 @@ export const superApi = {
   revokeSubscription:  (id)         => api.post(`/super/clinics/${id}/revoke`),
   restoreSubscription: (id, data={})=> api.post(`/super/clinics/${id}/restore`, data),
   deleteClinic:        (id)         => api.delete(`/super/clinics/${id}`),
+  impersonate:         (id)         => api.post(`/super/clinics/${id}/impersonate`),
 };

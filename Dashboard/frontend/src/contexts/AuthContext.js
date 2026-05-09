@@ -34,11 +34,18 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => {
     localStorage.removeItem('token');
+    sessionStorage.removeItem('superadmin_token');
+    sessionStorage.removeItem('superadmin_clinic');
     setUser(null);
   }, []);
 
+  const loginWithToken = useCallback((token, userData) => {
+    localStorage.setItem('token', token);
+    setUser(userData);
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, setUser, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, setUser, loading, login, register, logout, loginWithToken }}>
       {children}
     </AuthContext.Provider>
   );
